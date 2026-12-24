@@ -21,7 +21,8 @@ class ClinicCharge(models.Model):
     product_id = fields.Many2one("product.product", string="Service or Product", required=True, ondelete="restrict",
                                  default=lambda self: self.env.ref("scidecs_clinic.product_other", raise_if_not_found=False),
                                  help="Decides the tax and the income account.")
-    name = fields.Char(string="Description", compute="_compute_name", store=True, readonly=False, required=True)
+    name = fields.Char(string="Description", compute="_compute_name", store=True, precompute=True, readonly=False,
+                       required=True)
     quantity = fields.Float(required=True, default=1, digits=QTY_DIGITS)
     currency_id = fields.Many2one(related="company_id.currency_id")
     price_unit = fields.Monetary(string="Price", compute="_compute_price_unit", store=True, readonly=False)

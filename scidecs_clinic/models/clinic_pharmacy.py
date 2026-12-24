@@ -131,7 +131,8 @@ class ClinicPrescriptionLine(models.Model):
     product_id = fields.Many2one("product.product", string="From Pharmacy", ondelete="restrict",
                                  domain="[('clinic_medicine', '=', True)]",
                                  help="Leave empty for a medicine that your pharmacy doesn't stock.")
-    name = fields.Char(string="Medicine", compute="_compute_name", store=True, readonly=False, required=True)
+    name = fields.Char(string="Medicine", compute="_compute_name", store=True, precompute=True, readonly=False,
+                       required=True)
     generic = fields.Char(related="product_id.clinic_generic", string="Generic Name")
     dose = fields.Char(help="As the patient should read it, for example 1 tablet.")
     frequency = fields.Char(string="When", help="For example 1-0-1 after food.")

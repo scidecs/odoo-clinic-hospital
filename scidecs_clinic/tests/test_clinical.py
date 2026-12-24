@@ -30,7 +30,7 @@ class TestClinical(ClinicCommon):
                 change()
         note = self.model("nurse", "clinic.note").create({"visit_id": visit.id, "text": "Called back", "user_id": self.users["lab"].id})
         self.assertEqual(note.user_id, self.users["nurse"], "The real author is recorded")
-        with self.assertRaises((UserError, AccessError)):
+        with self.assertRaises(UserError):
             note.text = "changed"
 
     def test_only_the_visits_doctor_signs(self):

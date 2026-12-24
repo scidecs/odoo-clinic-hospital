@@ -163,7 +163,8 @@ class ClinicVisitDiagnosis(models.Model):
     admission_id = fields.Many2one("clinic.admission", ondelete="restrict", index=True)
     sequence = fields.Integer(default=10)
     diagnosis_id = fields.Many2one("clinic.diagnosis", string="From List", ondelete="restrict")
-    name = fields.Char(string="Diagnosis", compute="_compute_name", store=True, readonly=False, required=True)
+    name = fields.Char(string="Diagnosis", compute="_compute_name", store=True, precompute=True, readonly=False,
+                       required=True)
     certainty = fields.Selection([("suspected", "Suspected"), ("confirmed", "Confirmed")], default="suspected", required=True)
 
     @api.depends("diagnosis_id")

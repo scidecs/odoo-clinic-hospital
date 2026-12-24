@@ -65,7 +65,7 @@
             <tbody><tr t-foreach="lines" t-as="line">
                 <td t-out="line_index + 1"/>
                 <td><strong t-field="line.name"/><t t-if="line.generic"><br/><small t-field="line.generic"/></t><t t-if="line.instructions"><br/><em t-field="line.instructions"/></t></td>
-                <td t-field="line.dose"/><td t-field="line.frequency"/><td t-field="line.route"/>
+                <td><span t-field="line.dose"/></td><td><span t-field="line.frequency"/></td><td><span t-field="line.route"/></td>
                 <td class="text-end" t-out="line.days or ''"/><td class="text-end" t-out="('%g' % line.quantity) if line.quantity else ''"/>
             </tr></tbody>
         </table>
@@ -96,7 +96,7 @@
             <t t-foreach="[('complaint', 'Complaint'), ('history', 'History'), ('examination', 'Examination')]" t-as="part"><p t-if="doc[part[0]]"><strong t-out="part[1]"/><br/><span t-out="doc[part[0]]" style="white-space:pre-wrap"/></p></t>
             <table t-if="doc.vital_ids" class="table table-sm">
                 <thead><tr><th>Time</th><th>BP</th><th>Pulse</th><th>Temp. °C</th><th>SpO2 %</th><th>Weight kg</th></tr></thead>
-                <tbody><tr t-foreach="doc.vital_ids" t-as="v"><td t-field="v.date"/><td><t t-if="v.bp_systolic"><span t-out="v.bp_systolic"/>/<span t-out="v.bp_diastolic"/></t></td><td t-out="v.pulse or ''"/><td t-out="v.temperature or ''"/><td t-out="v.spo2 or ''"/><td t-out="v.weight or ''"/></tr></tbody>
+                <tbody><tr t-foreach="doc.vital_ids" t-as="v"><td><span t-field="v.date"/></td><td><t t-if="v.bp_systolic"><span t-out="v.bp_systolic"/>/<span t-out="v.bp_diastolic"/></t></td><td t-out="v.pulse or ''"/><td t-out="v.temperature or ''"/><td t-out="v.spo2 or ''"/><td t-out="v.weight or ''"/></tr></tbody>
             </table>
             <t t-if="doc.diagnosis_ids"><strong>Diagnosis</strong><ul><li t-foreach="doc.diagnosis_ids" t-as="d"><span t-field="d.name"/> (<span t-field="d.certainty"/>)</li></ul></t>
             <t t-foreach="[('assessment', 'Assessment'), ('plan', 'Plan and Advice')]" t-as="part"><p t-if="doc[part[0]]"><strong t-out="part[1]"/><br/><span t-out="doc[part[0]]" style="white-space:pre-wrap"/></p></t>
@@ -123,7 +123,7 @@
                 <tbody><t t-set="last" t-value="None"/><t t-foreach="doc.result_ids" t-as="r">
                     <tr t-if="r.test_name != last"><td colspan="5"><strong t-out="r.test_name"/></td></tr><t t-set="last" t-value="r.test_name"/>
                     <tr t-if="r.value"><td class="ps-4"><span t-field="r.name"/><t t-if="r.remark"><br/><small t-field="r.remark"/></t></td>
-                        <td t-attf-class="text-end #{'fw-bold' if r.flag else ''}" t-field="r.value"/><td t-field="r.unit"/><td t-field="r.range_label"/><td class="fw-bold"><span t-if="r.flag" t-field="r.flag"/></td></tr>
+                        <td t-attf-class="text-end #{'fw-bold' if r.flag else ''}"><span t-field="r.value"/></td><td><span t-field="r.unit"/></td><td><span t-field="r.range_label"/></td><td class="fw-bold"><span t-if="r.flag" t-field="r.flag"/></td></tr>
                 </t></tbody>
             </table>
             <p t-if="doc.comment"><strong>Comment:</strong><br/><span t-field="doc.comment"/></p>

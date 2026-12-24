@@ -47,7 +47,7 @@ class TestAccess(ClinicCommon):
         visit = self.open_visit()
         for record in (visit, visit.sudo().appointment_id, self.patient):
             for role in ("doctor", "manager"):
-                with self.assertRaises((AccessError, UserError)):
+                with self.assertRaises(UserError):  # an AccessError is one too
                     self.as_(role, record.sudo(False)).unlink()
 
     def test_signed_files_stay(self):
@@ -86,7 +86,7 @@ class TestAccess(ClinicCommon):
         other = self.env["res.company"].create({"name": "Second Clinic"})
         doctor = self.make_user("other_doctor", ["scidecs_clinic.group_clinic_doctor", "scidecs_clinic.group_clinic_manager",
                                                  "scidecs_clinic.group_clinic_reception", "scidecs_clinic.group_clinic_lab"], other)
-        env = self.env(user=doctor)
+        env = self.env(user=doctor, context={"allowed_company_ids": other.ids})
         for name in ("clinic.patient", "clinic.doctor", "clinic.appointment", "clinic.visit", "clinic.vitals", "clinic.allergy",
                      "clinic.visit.diagnosis", "clinic.doctor.schedule", "clinic.access.log"):
             self.assertFalse(env[name].search([]), name)
