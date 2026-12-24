@@ -154,7 +154,7 @@
         <field name="name">stock.lot.list</field>
         <field name="model">stock.lot</field>
         <field name="arch" type="xml">
-            <list create="0" decoration-danger="product_expiry_alert" decoration-warning="not product_expiry_alert and expiration_date and expiration_date &lt; (context_today() + relativedelta(days=90)).strftime('%Y-%m-%d')" default_order="expiration_date"><field name="product_id"/><field name="name" string="Batch"/><field name="expiration_date"/><field name="product_qty" string="In Stock"/><field name="product_expiry_alert" column_invisible="1"/></list>
+            <list create="0" decoration-danger="product_expiry_alert" decoration-warning="not product_expiry_alert and expiration_date and expiration_date &lt; (context_today() + relativedelta(days=90)).strftime('%Y-%m-%d')" default_order="expiration_date"><field name="product_id"/><field name="name" string="Batch"/><field name="expiration_date" widget="date"/><field name="product_qty" string="In Stock"/><field name="product_expiry_alert" column_invisible="1"/></list>
         </field>
     </record>
     <record id="view_batch_search" model="ir.ui.view">

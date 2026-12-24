@@ -2,7 +2,7 @@
 from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
 
-from .compat import QTY_DIGITS, check_access
+from .compat import NO_SUM, QTY_DIGITS, check_access
 
 KINDS = [("consultation", "Consultation"), ("pharmacy", "Pharmacy"), ("lab", "Laboratory"), ("bed", "Bed"), ("other", "Other")]
 
@@ -23,9 +23,9 @@ class ClinicCharge(models.Model):
                                  help="Decides the tax and the income account.")
     name = fields.Char(string="Description", compute="_compute_name", store=True, precompute=True, readonly=False,
                        required=True)
-    quantity = fields.Float(required=True, default=1, digits=QTY_DIGITS)
+    quantity = fields.Float(required=True, default=1, digits=QTY_DIGITS, **NO_SUM)
     currency_id = fields.Many2one(related="company_id.currency_id")
-    price_unit = fields.Monetary(string="Price", compute="_compute_price_unit", store=True, readonly=False)
+    price_unit = fields.Monetary(string="Price", compute="_compute_price_unit", store=True, readonly=False, **NO_SUM)
     amount = fields.Monetary(string="Amount Before Tax", compute="_compute_amount", store=True)
     origin = fields.Char(string="From", readonly=True)
     source_model = fields.Char(readonly=True, index=True)

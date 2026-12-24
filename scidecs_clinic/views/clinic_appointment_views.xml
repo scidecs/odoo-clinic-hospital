@@ -67,7 +67,6 @@
         <field name="arch" type="xml">
             <kanban default_group_by="state" default_order="urgent desc, token_number, start" records_draggable="0" group_create="0" quick_create="0">
                 <field name="state"/><field name="called_on"/><field name="urgent"/>
-                <progressbar field="urgent" colors='{"true": "danger"}'/>
                 <templates><t t-name="card">
                     <div class="d-flex justify-content-between"><field name="token" class="fs-3 fw-bold"/><span t-if="record.urgent.raw_value" class="badge text-bg-danger align-self-center">Urgent</span></div>
                     <div><field name="patient_id" class="fw-bold"/></div>

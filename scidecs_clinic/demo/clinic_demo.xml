@@ -22,7 +22,7 @@
         <field name="code">A</field>
         <field name="qualification">MBBS, MD (demo)</field>
         <field name="registration_no">DEMO-0001</field>
-        <field name="room">Room 1</field>
+        <field name="room">1</field>
         <field name="department_id" ref="demo_dep_0"/>
         <field name="fee" eval="600"/>
         <field name="followup_fee" eval="200"/>
@@ -34,7 +34,7 @@
         <field name="code">K</field>
         <field name="qualification">MBBS, DCH (demo)</field>
         <field name="registration_no">DEMO-0002</field>
-        <field name="room">Room 2</field>
+        <field name="room">2</field>
         <field name="department_id" ref="demo_dep_1"/>
         <field name="fee" eval="500"/>
         <field name="followup_fee" eval="200"/>
@@ -46,7 +46,7 @@
         <field name="code">N</field>
         <field name="qualification">MBBS, MS (demo)</field>
         <field name="registration_no">DEMO-0003</field>
-        <field name="room">Room 3</field>
+        <field name="room">3</field>
         <field name="department_id" ref="demo_dep_2"/>
         <field name="fee" eval="700"/>
         <field name="followup_fee" eval="200"/>
@@ -187,7 +187,7 @@
         <field name="product_id" ref="demo_medicine_0"/>
         <field name="lot_id" ref="demo_lot_0_0"/>
         <field name="location_id" ref="stock.stock_location_stock"/>
-        <field name="inventory_quantity" eval="60"/>
+        <field name="inventory_quantity" eval="25"/>
     </record>
 
     <record id="demo_lot_0_1" model="stock.lot">

@@ -57,3 +57,7 @@ def storable_values(env):
 
 def is_stocked(product):
     return product.is_storable if "is_storable" in product._fields else product.type == "product"
+
+
+# Adding up unit prices or quantities of different things in a grouped list means nothing.
+NO_SUM = {"aggregator" if ODOO_MAJOR >= 18 else "group_operator": False}

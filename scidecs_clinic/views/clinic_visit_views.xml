@@ -34,7 +34,7 @@
                     <notebook>
                         <page string="Consultation" name="consultation">
                             <group><field name="complaint" readonly="state != 'open'" placeholder="Fever and sore throat for 3 days"/></group>
-                            <group string="Vital Signs"><field name="vital_ids" nolabel="1" colspan="2" readonly="state != 'open'"><list editable="bottom"><field name="date"/><field name="bp_systolic"/><field name="bp_diastolic"/><field name="pulse"/><field name="temperature"/><field name="respiration" optional="show"/><field name="spo2"/><field name="height" optional="show"/><field name="weight"/><field name="bmi" optional="show"/><field name="user_id" optional="show"/></list></field></group>
+                            <group string="Vital Signs"><field name="vital_ids" nolabel="1" colspan="2" readonly="state != 'open'"><list editable="bottom"><field name="date"/><field name="bp_systolic" string="Systolic"/><field name="bp_diastolic" string="Diastolic"/><field name="pulse"/><field name="temperature"/><field name="respiration" optional="show"/><field name="spo2"/><field name="height" optional="show"/><field name="weight"/><field name="bmi" optional="show"/><field name="user_id" optional="show"/></list></field></group>
                             <group>
                                 <group><field name="history" readonly="state != 'open'"/><field name="medical_history" string="Long-term Conditions"/></group>
                                 <group><field name="examination" readonly="state != 'open'"/><field name="assessment" readonly="state != 'open'"/></group>

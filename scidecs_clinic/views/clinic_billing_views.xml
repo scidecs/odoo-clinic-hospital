@@ -5,7 +5,7 @@
         <field name="model">clinic.charge</field>
         <field name="arch" type="xml">
             <list decoration-muted="state == 'cancelled'"><header><button name="action_create_invoices" string="Create Invoices" type="object" class="btn-primary"/></header>
-                <field name="date"/><field name="patient_id"/><field name="kind"/><field name="name"/><field name="origin" optional="show"/><field name="currency_id" column_invisible="1"/><field name="quantity"/><field name="price_unit"/><field name="amount" sum="Total"/><field name="state" widget="badge" decoration-info="state == 'to_invoice'" decoration-success="state == 'invoiced'"/><field name="move_id" optional="show"/><field name="payment_state" optional="show"/></list>
+                <field name="date"/><field name="patient_id"/><field name="kind"/><field name="name"/><field name="origin" optional="show"/><field name="currency_id" column_invisible="1"/><field name="quantity"/><field name="price_unit"/><field name="amount" string="Amount" sum="Total"/><field name="state" widget="badge" decoration-info="state == 'to_invoice'" decoration-success="state == 'invoiced'"/><field name="move_id" optional="show"/><field name="payment_state" optional="show"/></list>
         </field>
     </record>
     <record id="view_charge_form" model="ir.ui.view">
@@ -14,14 +14,14 @@
         <field name="arch" type="xml">
             <form><header><button name="action_create_invoices" string="Create Invoice" type="object" class="btn-primary" invisible="state != 'to_invoice' or not id"/><button name="action_cancel" string="Cancel Charge" type="object" invisible="state != 'to_invoice' or not id" confirm="Cancel this charge?"/><field name="state" widget="statusbar" statusbar_visible="to_invoice,invoiced"/></header>
                 <sheet><group><group><field name="patient_id" readonly="id"/><field name="kind" readonly="state != 'to_invoice' and id"/><field name="product_id" readonly="state != 'to_invoice' and id"/><field name="name" readonly="state != 'to_invoice' and id"/><field name="cancel_reason" invisible="state == 'invoiced'" readonly="state == 'cancelled'" placeholder="Fill in before cancelling"/></group>
-                    <group><field name="date" readonly="state != 'to_invoice' and id"/><field name="currency_id" invisible="1"/><field name="quantity" readonly="state != 'to_invoice' and id"/><field name="price_unit" readonly="state != 'to_invoice' and id"/><field name="amount"/><field name="origin" invisible="not origin"/><field name="move_id" invisible="not move_id"/><field name="payment_state" invisible="not move_id"/><field name="company_id" groups="base.group_multi_company" readonly="id"/></group></group></sheet></form>
+                    <group><field name="date" readonly="state != 'to_invoice' and id"/><field name="currency_id" invisible="1"/><field name="quantity" readonly="state != 'to_invoice' and id"/><field name="price_unit" readonly="state != 'to_invoice' and id"/><field name="amount" string="Amount"/><field name="origin" invisible="not origin"/><field name="move_id" invisible="not move_id"/><field name="payment_state" invisible="not move_id"/><field name="company_id" groups="base.group_multi_company" readonly="id"/></group></group></sheet></form>
         </field>
     </record>
     <record id="view_charge_pivot" model="ir.ui.view">
         <field name="name">clinic.charge.pivot</field>
         <field name="model">clinic.charge</field>
         <field name="arch" type="xml">
-            <pivot><field name="date" interval="month" type="col"/><field name="kind" type="row"/><field name="amount" type="measure"/></pivot>
+            <pivot><field name="date" interval="month" type="col"/><field name="kind" type="row"/><field name="amount" string="Amount" type="measure"/></pivot>
         </field>
     </record>
     <record id="view_charge_search" model="ir.ui.view">
