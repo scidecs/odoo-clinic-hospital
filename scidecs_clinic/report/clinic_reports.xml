@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="report_token" model="ir.actions.report">
+        <field name="name">Queue Token</field><field name="model">clinic.appointment</field><field name="report_type">qweb-pdf</field>
+        <field name="report_name">scidecs_clinic.print_token</field>
+    </record>
+    <record id="report_prescription" model="ir.actions.report">
+        <field name="name">Prescription</field><field name="model">clinic.prescription</field><field name="report_type">qweb-pdf</field>
+        <field name="report_name">scidecs_clinic.print_prescription</field>
+        <field name="print_report_name">'Prescription %s' % (object.name or '').replace('/', '-')</field>
+    </record>
+    <record id="report_visit" model="ir.actions.report">
+        <field name="name">Visit Summary</field><field name="model">clinic.visit</field><field name="report_type">qweb-pdf</field>
+        <field name="report_name">scidecs_clinic.print_visit</field>
+        <field name="print_report_name">'Visit %s' % (object.name or '').replace('/', '-')</field>
+    </record>
+    <record id="report_lab" model="ir.actions.report">
+        <field name="name">Lab Report</field><field name="model">clinic.lab.order</field><field name="report_type">qweb-pdf</field>
+        <field name="report_name">scidecs_clinic.print_lab</field>
+        <field name="print_report_name">'Lab Report %s' % (object.name or '').replace('/', '-')</field>
+    </record>
+    <record id="report_discharge" model="ir.actions.report">
+        <field name="name">Discharge Summary</field><field name="model">clinic.admission</field><field name="report_type">qweb-pdf</field>
+        <field name="report_name">scidecs_clinic.print_discharge</field>
+        <field name="print_report_name">'Discharge %s' % (object.name or '').replace('/', '-')</field>
+    </record>
+
+    <template id="print_token">
+        <t t-call="web.html_container"><t t-foreach="docs" t-as="doc"><t t-call="web.external_layout"><div class="page text-center">
+            <p t-field="doc.queue_date"/>
+            <h1 style="font-size:72px" t-field="doc.token"/>
+            <h3 t-field="doc.doctor_id.name"/>
+            <p t-if="doc.doctor_id.room">Room <span t-field="doc.doctor_id.room"/></p>
+            <p>Please wait until this number is called.</p>
+        </div></t></t></t>
+    </template>
+
+    <!-- Header block shared by the medical print-outs; expects "doc" and "number" -->
+    <template id="print_patient">
+        <table class="table table-sm table-borderless mb-2">
+            <tr>
+                <td><strong>Patient:</strong> <span t-field="doc.patient_id.name"/> (<span t-field="doc.patient_id.mrn"/>)</td>
+                <td><strong>Age / sex:</strong> <span t-out="doc.patient_id.age or '-'"/> / <span t-out="dict(doc.patient_id._fields['sex']._description_selection(doc.env)).get(doc.patient_id.sex, '-')"/></td>
+                <td class="text-end"><strong>No.:</strong> <span t-out="number"/></td>
+            </tr>
+        </table>
+    </template>
+    <template id="print_allergies">
+        <p t-if="doc.patient_id.allergy_state == 'yes'" class="fw-bold" style="border:1px solid #b00020;color:#b00020;padding:6px 10px">ALLERGIES: <span t-out="doc.patient_id.allergy_summary"/></p>
+        <p t-elif="doc.patient_id.allergy_state == 'none'">No known allergies.</p>
+        <p t-else="">Allergies: not recorded.</p>
+    </template>
+    <template id="print_signature">
+        <div class="mt-5 text-end" style="page-break-inside:avoid">
+            <strong t-field="doc.doctor_id.name"/><br/>
+            <t t-if="doc.doctor_id.qualification"><span t-field="doc.doctor_id.qualification"/><br/></t>
+            <t t-if="doc.doctor_id.registration_no">Reg. No. <span t-field="doc.doctor_id.registration_no"/><br/></t>
+            <small class="text-muted">Signed in Odoo by <span t-out="doc.signed_by_id.sudo().name"/> on <span t-field="doc.signed_on"/></small>
+            <div style="margin-top:40px">______________________</div>
+        </div>
+    </template>
+    <template id="print_medicines">
+        <table class="table table-sm">
+            <thead><tr><th>#</th><th>Medicine</th><th>Dose</th><th>When</th><th>How</th><th class="text-end">Days</th><th class="text-end">Quantity</th></tr></thead>
+            <tbody><tr t-foreach="lines" t-as="line">
+                <td t-out="line_index + 1"/>
+                <td><strong t-field="line.name"/><t t-if="line.generic"><br/><small t-field="line.generic"/></t><t t-if="line.instructions"><br/><em t-field="line.instructions"/></t></td>
+                <td t-field="line.dose"/><td t-field="line.frequency"/><td t-field="line.route"/>
+                <td class="text-end" t-out="line.days or ''"/><td class="text-end" t-out="('%g' % line.quantity) if line.quantity else ''"/>
+            </tr></tbody>
+        </table>
+    </template>
+
+    <template id="print_prescription">
+        <t t-call="web.html_container"><t t-foreach="docs" t-as="doc"><t t-call="web.external_layout"><div class="page">
+            <h2>Prescription</h2>
+            <t t-set="number" t-value="doc.name"/>
+            <t t-call="scidecs_clinic.print_patient"/>
+            <p><strong>Date:</strong> <span t-field="doc.date"/></p>
+            <t t-call="scidecs_clinic.print_allergies"/>
+            <t t-set="lines" t-value="doc.line_ids"/>
+            <t t-call="scidecs_clinic.print_medicines"/>
+            <p t-if="doc.advice"><strong>Advice:</strong><br/><span t-field="doc.advice"/></p>
+            <t t-call="scidecs_clinic.print_signature"/>
+            <p t-if="doc.company_id.clinic_print_footer" class="text-muted small" t-field="doc.company_id.clinic_print_footer"/>
+        </div></t></t></t>
+    </template>
+
+    <template id="print_visit">
+        <t t-call="web.html_container"><t t-foreach="docs" t-as="doc"><t t-call="web.external_layout"><div class="page">
+            <h2>Visit Summary</h2>
+            <t t-set="number" t-value="doc.name"/>
+            <t t-call="scidecs_clinic.print_patient"/>
+            <p><strong>Date:</strong> <span t-field="doc.date"/></p>
+            <t t-call="scidecs_clinic.print_allergies"/>
+            <t t-foreach="[('complaint', 'Complaint'), ('history', 'History'), ('examination', 'Examination')]" t-as="part"><p t-if="doc[part[0]]"><strong t-out="part[1]"/><br/><span t-out="doc[part[0]]" style="white-space:pre-wrap"/></p></t>
+            <table t-if="doc.vital_ids" class="table table-sm">
+                <thead><tr><th>Time</th><th>BP</th><th>Pulse</th><th>Temp. °C</th><th>SpO2 %</th><th>Weight kg</th></tr></thead>
+                <tbody><tr t-foreach="doc.vital_ids" t-as="v"><td t-field="v.date"/><td><t t-if="v.bp_systolic"><span t-out="v.bp_systolic"/>/<span t-out="v.bp_diastolic"/></t></td><td t-out="v.pulse or ''"/><td t-out="v.temperature or ''"/><td t-out="v.spo2 or ''"/><td t-out="v.weight or ''"/></tr></tbody>
+            </table>
+            <t t-if="doc.diagnosis_ids"><strong>Diagnosis</strong><ul><li t-foreach="doc.diagnosis_ids" t-as="d"><span t-field="d.name"/> (<span t-field="d.certainty"/>)</li></ul></t>
+            <t t-foreach="[('assessment', 'Assessment'), ('plan', 'Plan and Advice')]" t-as="part"><p t-if="doc[part[0]]"><strong t-out="part[1]"/><br/><span t-out="doc[part[0]]" style="white-space:pre-wrap"/></p></t>
+            <t t-set="lines" t-value="doc.prescription_ids.filtered(lambda p: p.state == 'signed').line_ids"/>
+            <t t-if="lines"><strong>Medicines</strong><t t-call="scidecs_clinic.print_medicines"/></t>
+            <p t-if="doc.followup_date"><strong>Come back on:</strong> <span t-field="doc.followup_date"/></p>
+            <t t-if="doc.note_ids"><strong>Notes</strong><p t-foreach="doc.note_ids.sorted('date')" t-as="n"><small><span t-field="n.date"/>, <span t-out="n.user_id.sudo().name"/></small><br/><span t-out="n.text" style="white-space:pre-wrap"/></p></t>
+            <t t-call="scidecs_clinic.print_signature"/>
+        </div></t></t></t>
+    </template>
+
+    <template id="print_lab">
+        <t t-call="web.html_container"><t t-foreach="docs" t-as="doc"><t t-call="web.external_layout"><div class="page">
+            <h2>Laboratory Report</h2>
+            <t t-set="number" t-value="doc.name"/>
+            <t t-call="scidecs_clinic.print_patient"/>
+            <p>
+                <t t-if="doc.doctor_id or doc.referred_by"><strong>Ordered by:</strong> <span t-out="doc.doctor_id.name or doc.referred_by"/><br/></t>
+                <strong>Sample taken:</strong> <span t-field="doc.sampled_on"/> &#160; <strong>Reported:</strong> <span t-field="doc.approved_on"/>
+            </p>
+            <p t-if="doc.replaces_id" class="fw-bold">Corrected report. It replaces <span t-field="doc.replaces_id.name"/>. Reason: <span t-field="doc.correction_reason"/></p>
+            <table class="table table-sm">
+                <thead><tr><th>Test</th><th class="text-end">Result</th><th>Unit</th><th>Reference range</th><th></th></tr></thead>
+                <tbody><t t-set="last" t-value="None"/><t t-foreach="doc.result_ids" t-as="r">
+                    <tr t-if="r.test_name != last"><td colspan="5"><strong t-out="r.test_name"/></td></tr><t t-set="last" t-value="r.test_name"/>
+                    <tr t-if="r.value"><td class="ps-4"><span t-field="r.name"/><t t-if="r.remark"><br/><small t-field="r.remark"/></t></td>
+                        <td t-attf-class="text-end #{'fw-bold' if r.flag else ''}" t-field="r.value"/><td t-field="r.unit"/><td t-field="r.range_label"/><td class="fw-bold"><span t-if="r.flag" t-field="r.flag"/></td></tr>
+                </t></tbody>
+            </table>
+            <p t-if="doc.comment"><strong>Comment:</strong><br/><span t-field="doc.comment"/></p>
+            <p class="text-end mt-5"><small>Approved in Odoo by <span t-out="doc.approved_by_id.sudo().name"/></small></p>
+        </div></t></t></t>
+    </template>
+
+    <template id="print_discharge">
+        <t t-call="web.html_container"><t t-foreach="docs" t-as="doc"><t t-call="web.external_layout"><div class="page">
+            <h2>Discharge Summary</h2>
+            <t t-set="number" t-value="doc.name"/>
+            <t t-call="scidecs_clinic.print_patient"/>
+            <p><strong>Admitted:</strong> <span t-field="doc.admitted_on"/> &#160; <strong>Discharged:</strong> <span t-field="doc.discharged_on"/></p>
+            <t t-call="scidecs_clinic.print_allergies"/>
+            <strong>Diagnosis</strong><ul><li t-foreach="doc.diagnosis_ids" t-as="d"><span t-field="d.name"/> (<span t-field="d.certainty"/>)</li></ul>
+            <t t-foreach="[('reason', 'Reason for Admission'), ('course', 'Course in Hospital'), ('condition', 'Condition at Discharge'), ('advice', 'Advice')]" t-as="part"><p t-if="doc[part[0]]"><strong t-out="part[1]"/><br/><span t-out="doc[part[0]]" style="white-space:pre-wrap"/></p></t>
+            <t t-set="lines" t-value="doc.prescription_ids.filtered(lambda p: p.state == 'signed').line_ids"/>
+            <t t-if="lines"><strong>Medicines prescribed during the stay and for home</strong><t t-call="scidecs_clinic.print_medicines"/></t>
+            <p t-if="doc.followup_date"><strong>Come back on:</strong> <span t-field="doc.followup_date"/></p>
+            <t t-call="scidecs_clinic.print_signature"/>
+        </div></t></t></t>
+    </template>
+</odoo>

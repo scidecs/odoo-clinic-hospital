@@ -34,6 +34,13 @@ if series == "17":  # list views were called tree, and env._ and <chatter/> did 
         t = re.sub(r'(\bexpr=")([^"]*)(")', lambda m: m.group(1) + re.sub(r"(/)list\b", r"\1tree", m.group(2)) + m.group(3), t)
         t = re.sub(r"<chatter\b[^>]*/>", '<div class="oe_chatter"><field name="message_follower_ids"/><field name="message_ids"/></div>', t)
         t = t.replace('t-name="card"', 't-name="kanban-box"')
+        # Cards need one root element, a stocked product is a type of its own, and a job without numbercall runs only once
+        t = re.sub(r'(<t t-name="kanban-box">)(.*?)(</t>\s*</templates>)', r'\1<div class="oe_kanban_global_click">\2</div>\3', t, flags=re.S)
+        t = re.sub(r'\s*<field name="is_storable"[^>]*/>', "", t)
+        if "demo" in f.parts:
+            t = t.replace('<field name="type">consu</field>', '<field name="type">product</field>')
+        t = t.replace("'default_type': 'consu', 'default_is_storable': True", "'default_type': 'product'")
+        t = re.sub(r'(<record id="[^"]*" model="ir\.cron">)', r'\1\n            <field name="numbercall">-1</field>', t)
         if t != o:
             f.write_text(t)
     for f in mod.rglob("*.py"):
@@ -43,6 +50,18 @@ if series == "17":  # list views were called tree, and env._ and <chatter/> did 
         t, n = re.subn(r"\b(?:\w+\.)*env\._\(", "_(", t)
         if n and not re.search(r"^from odoo import [^\n]*(?<!\w)_(?!\w)", t, re.M):
             t = re.sub(r"^(from odoo|import )", r"from odoo import _\n\1", t, count=1, flags=re.M)
+        if t != o:
+            f.write_text(t)
+if series == "20":  # Font Awesome was replaced by Material icons
+    icons = {"check": "check", "exclamation-triangle": "warning", "question-circle": "help", "calendar": "calendar_today",
+             "flask": "science", "money": "payments", "stethoscope": "assignment"}
+    for f in mod.rglob("*.xml"):
+        if "static" in f.parts:
+            continue
+        t = o = f.read_text()
+        t = re.sub(r'class="fa fa-([a-z-]+)([^"]*)"', lambda m: 'class="oi%s" data-icon="%s"' % (m.group(2), icons[m.group(1)]), t)
+        t = re.sub(r'icon="fa-([a-z-]+)"', lambda m: 'icon="%s"' % icons[m.group(1)], t)
+        assert "fa-" not in t, "Font Awesome icon left in %s" % f.name
         if t != o:
             f.write_text(t)
 over = root / "overlays" / series

@@ -1,3 +1,138 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <record id="rule_clinic_access_log_company" model="ir.rule">
+        <field name="name">clinic.access.log multi-company</field>
+        <field name="model_id" ref="model_clinic_access_log"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_clinic_department_company" model="ir.rule">
+        <field name="name">clinic.department multi-company</field>
+        <field name="model_id" ref="model_clinic_department"/>
+        <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+    </record>
+    <record id="rule_clinic_doctor_company" model="ir.rule">
+        <field name="name">clinic.doctor multi-company</field>
+        <field name="model_id" ref="model_clinic_doctor"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_clinic_doctor_schedule_company" model="ir.rule">
+        <field name="name">clinic.doctor.schedule multi-company</field>
+        <field name="model_id" ref="model_clinic_doctor_schedule"/>
+        <field name="domain_force">[('doctor_id.company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_clinic_doctor_leave_company" model="ir.rule">
+        <field name="name">clinic.doctor.leave multi-company</field>
+        <field name="model_id" ref="model_clinic_doctor_leave"/>
+        <field name="domain_force">[('doctor_id.company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_clinic_patient_company" model="ir.rule">
+        <field name="name">clinic.patient multi-company</field>
+        <field name="model_id" ref="model_clinic_patient"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_clinic_allergy_company" model="ir.rule">
+        <field name="name">clinic.allergy multi-company</field>
+        <field name="model_id" ref="model_clinic_allergy"/>
+        <field name="domain_force">[('patient_id.company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_clinic_appointment_company" model="ir.rule">
+        <field name="name">clinic.appointment multi-company</field>
+        <field name="model_id" ref="model_clinic_appointment"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_clinic_visit_company" model="ir.rule">
+        <field name="name">clinic.visit multi-company</field>
+        <field name="model_id" ref="model_clinic_visit"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_clinic_vitals_company" model="ir.rule">
+        <field name="name">clinic.vitals multi-company</field>
+        <field name="model_id" ref="model_clinic_vitals"/>
+        <field name="domain_force">['|', ('visit_id.company_id', 'in', company_ids), ('admission_id.company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_clinic_note_company" model="ir.rule">
+        <field name="name">clinic.note multi-company</field>
+        <field name="model_id" ref="model_clinic_note"/>
+        <field name="domain_force">['|', ('visit_id.company_id', 'in', company_ids), ('admission_id.company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_clinic_visit_diagnosis_company" model="ir.rule">
+        <field name="name">clinic.visit.diagnosis multi-company</field>
+        <field name="model_id" ref="model_clinic_visit_diagnosis"/>
+        <field name="domain_force">['|', ('visit_id.company_id', 'in', company_ids), ('admission_id.company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_clinic_prescription_company" model="ir.rule">
+        <field name="name">clinic.prescription multi-company</field>
+        <field name="model_id" ref="model_clinic_prescription"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_clinic_prescription_line_company" model="ir.rule">
+        <field name="name">clinic.prescription.line multi-company</field>
+        <field name="model_id" ref="model_clinic_prescription_line"/>
+        <field name="domain_force">[('prescription_id.company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_clinic_dispense_company" model="ir.rule">
+        <field name="name">clinic.dispense multi-company</field>
+        <field name="model_id" ref="model_clinic_dispense"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_clinic_dispense_line_company" model="ir.rule">
+        <field name="name">clinic.dispense.line multi-company</field>
+        <field name="model_id" ref="model_clinic_dispense_line"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_clinic_charge_company" model="ir.rule">
+        <field name="name">clinic.charge multi-company</field>
+        <field name="model_id" ref="model_clinic_charge"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_clinic_lab_test_company" model="ir.rule">
+        <field name="name">clinic.lab.test multi-company</field>
+        <field name="model_id" ref="model_clinic_lab_test"/>
+        <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+    </record>
+    <record id="rule_clinic_lab_order_company" model="ir.rule">
+        <field name="name">clinic.lab.order multi-company</field>
+        <field name="model_id" ref="model_clinic_lab_order"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_clinic_lab_result_company" model="ir.rule">
+        <field name="name">clinic.lab.result multi-company</field>
+        <field name="model_id" ref="model_clinic_lab_result"/>
+        <field name="domain_force">[('order_id.company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_clinic_ward_company" model="ir.rule">
+        <field name="name">clinic.ward multi-company</field>
+        <field name="model_id" ref="model_clinic_ward"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_clinic_bed_company" model="ir.rule">
+        <field name="name">clinic.bed multi-company</field>
+        <field name="model_id" ref="model_clinic_bed"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_clinic_admission_company" model="ir.rule">
+        <field name="name">clinic.admission multi-company</field>
+        <field name="model_id" ref="model_clinic_admission"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_clinic_bed_stay_company" model="ir.rule">
+        <field name="name">clinic.bed.stay multi-company</field>
+        <field name="model_id" ref="model_clinic_bed_stay"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_clinic_slot_wizard_company" model="ir.rule">
+        <field name="name">clinic.slot.wizard multi-company</field>
+        <field name="model_id" ref="model_clinic_slot_wizard"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_clinic_slot_wizard_line_company" model="ir.rule">
+        <field name="name">clinic.slot.wizard.line multi-company</field>
+        <field name="model_id" ref="model_clinic_slot_wizard_line"/>
+        <field name="domain_force">[('wizard_id.company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_clinic_transfer_wizard_company" model="ir.rule">
+        <field name="name">clinic.transfer.wizard multi-company</field>
+        <field name="model_id" ref="model_clinic_transfer_wizard"/>
+        <field name="domain_force">[('admission_id.company_id', 'in', company_ids)]</field>
+    </record>
 </odoo>

@@ -1,2 +1,90 @@
 id,name,model_id,group_id/id,operation,domain
 access_clinic_usage_settings,clinic.usage.settings,clinic.usage.settings,base.group_system,crud,
+access_clinic_access_log_manager,clinic.access.log manager,clinic.access.log,scidecs_clinic.group_clinic_manager,r,
+rule_clinic_access_log_company,clinic.access.log multi-company,clinic.access.log,,crud,"[('company_id', 'in', company_ids)]"
+access_clinic_department_user,clinic.department user,clinic.department,scidecs_clinic.group_clinic_user,r,
+access_clinic_department_manager,clinic.department manager,clinic.department,scidecs_clinic.group_clinic_manager,cru,
+rule_clinic_department_company,clinic.department multi-company,clinic.department,,crud,"[('company_id', 'in', company_ids + [False])]"
+access_clinic_doctor_user,clinic.doctor user,clinic.doctor,scidecs_clinic.group_clinic_user,r,
+access_clinic_doctor_manager,clinic.doctor manager,clinic.doctor,scidecs_clinic.group_clinic_manager,cru,
+rule_clinic_doctor_company,clinic.doctor multi-company,clinic.doctor,,crud,"[('company_id', 'in', company_ids)]"
+access_clinic_doctor_schedule_user,clinic.doctor.schedule user,clinic.doctor.schedule,scidecs_clinic.group_clinic_user,r,
+access_clinic_doctor_schedule_manager,clinic.doctor.schedule manager,clinic.doctor.schedule,scidecs_clinic.group_clinic_manager,crud,
+rule_clinic_doctor_schedule_company,clinic.doctor.schedule multi-company,clinic.doctor.schedule,,crud,"[('doctor_id.company_id', 'in', company_ids)]"
+access_clinic_doctor_leave_user,clinic.doctor.leave user,clinic.doctor.leave,scidecs_clinic.group_clinic_user,r,
+access_clinic_doctor_leave_manager,clinic.doctor.leave manager,clinic.doctor.leave,scidecs_clinic.group_clinic_manager,crud,
+rule_clinic_doctor_leave_company,clinic.doctor.leave multi-company,clinic.doctor.leave,,crud,"[('doctor_id.company_id', 'in', company_ids)]"
+access_clinic_patient_user,clinic.patient user,clinic.patient,scidecs_clinic.group_clinic_user,r,
+access_clinic_patient_reception,clinic.patient reception,clinic.patient,scidecs_clinic.group_clinic_reception,cru,
+access_clinic_patient_nurse,clinic.patient nurse,clinic.patient,scidecs_clinic.group_clinic_nurse,cru,
+rule_clinic_patient_company,clinic.patient multi-company,clinic.patient,,crud,"[('company_id', 'in', company_ids)]"
+access_clinic_allergy_clinical,clinic.allergy clinical,clinic.allergy,scidecs_clinic.group_clinic_clinical,r,
+access_clinic_allergy_nurse,clinic.allergy nurse,clinic.allergy,scidecs_clinic.group_clinic_nurse,cru,
+rule_clinic_allergy_company,clinic.allergy multi-company,clinic.allergy,,crud,"[('patient_id.company_id', 'in', company_ids)]"
+access_clinic_appointment_reception,clinic.appointment reception,clinic.appointment,scidecs_clinic.group_clinic_reception,cru,
+access_clinic_appointment_nurse,clinic.appointment nurse,clinic.appointment,scidecs_clinic.group_clinic_nurse,cru,
+rule_clinic_appointment_company,clinic.appointment multi-company,clinic.appointment,,crud,"[('company_id', 'in', company_ids)]"
+access_clinic_visit_nurse,clinic.visit nurse,clinic.visit,scidecs_clinic.group_clinic_nurse,ru,
+access_clinic_visit_doctor,clinic.visit doctor,clinic.visit,scidecs_clinic.group_clinic_doctor,cru,
+rule_clinic_visit_company,clinic.visit multi-company,clinic.visit,,crud,"[('company_id', 'in', company_ids)]"
+access_clinic_vitals_nurse,clinic.vitals nurse,clinic.vitals,scidecs_clinic.group_clinic_nurse,cru,
+rule_clinic_vitals_company,clinic.vitals multi-company,clinic.vitals,,crud,"['|', ('visit_id.company_id', 'in', company_ids), ('admission_id.company_id', 'in', company_ids)]"
+access_clinic_note_nurse,clinic.note nurse,clinic.note,scidecs_clinic.group_clinic_nurse,cr,
+rule_clinic_note_company,clinic.note multi-company,clinic.note,,crud,"['|', ('visit_id.company_id', 'in', company_ids), ('admission_id.company_id', 'in', company_ids)]"
+access_clinic_diagnosis_clinical,clinic.diagnosis clinical,clinic.diagnosis,scidecs_clinic.group_clinic_clinical,r,
+access_clinic_diagnosis_doctor,clinic.diagnosis doctor,clinic.diagnosis,scidecs_clinic.group_clinic_doctor,cr,
+access_clinic_diagnosis_manager,clinic.diagnosis manager,clinic.diagnosis,scidecs_clinic.group_clinic_manager,cru,
+access_clinic_visit_diagnosis_nurse,clinic.visit.diagnosis nurse,clinic.visit.diagnosis,scidecs_clinic.group_clinic_nurse,r,
+access_clinic_visit_diagnosis_doctor,clinic.visit.diagnosis doctor,clinic.visit.diagnosis,scidecs_clinic.group_clinic_doctor,crud,
+rule_clinic_visit_diagnosis_company,clinic.visit.diagnosis multi-company,clinic.visit.diagnosis,,crud,"['|', ('visit_id.company_id', 'in', company_ids), ('admission_id.company_id', 'in', company_ids)]"
+access_clinic_prescription_nurse,clinic.prescription nurse,clinic.prescription,scidecs_clinic.group_clinic_nurse,r,
+access_clinic_prescription_pharmacist,clinic.prescription pharmacist,clinic.prescription,scidecs_clinic.group_clinic_pharmacist,r,
+access_clinic_prescription_doctor,clinic.prescription doctor,clinic.prescription,scidecs_clinic.group_clinic_doctor,cru,
+rule_clinic_prescription_company,clinic.prescription multi-company,clinic.prescription,,crud,"[('company_id', 'in', company_ids)]"
+access_clinic_prescription_line_nurse,clinic.prescription.line nurse,clinic.prescription.line,scidecs_clinic.group_clinic_nurse,r,
+access_clinic_prescription_line_pharmacist,clinic.prescription.line pharmacist,clinic.prescription.line,scidecs_clinic.group_clinic_pharmacist,r,
+access_clinic_prescription_line_doctor,clinic.prescription.line doctor,clinic.prescription.line,scidecs_clinic.group_clinic_doctor,crud,
+rule_clinic_prescription_line_company,clinic.prescription.line multi-company,clinic.prescription.line,,crud,"[('prescription_id.company_id', 'in', company_ids)]"
+access_clinic_dispense_pharmacist,clinic.dispense pharmacist,clinic.dispense,scidecs_clinic.group_clinic_pharmacist,cru,
+rule_clinic_dispense_company,clinic.dispense multi-company,clinic.dispense,,crud,"[('company_id', 'in', company_ids)]"
+access_clinic_dispense_line_pharmacist,clinic.dispense.line pharmacist,clinic.dispense.line,scidecs_clinic.group_clinic_pharmacist,crud,
+rule_clinic_dispense_line_company,clinic.dispense.line multi-company,clinic.dispense.line,,crud,"[('company_id', 'in', company_ids)]"
+access_clinic_charge_billing,clinic.charge billing,clinic.charge,scidecs_clinic.group_clinic_billing,cru,
+rule_clinic_charge_company,clinic.charge multi-company,clinic.charge,,crud,"[('company_id', 'in', company_ids)]"
+access_clinic_lab_test_clinical,clinic.lab.test clinical,clinic.lab.test,scidecs_clinic.group_clinic_clinical,r,
+access_clinic_lab_test_lab,clinic.lab.test lab,clinic.lab.test,scidecs_clinic.group_clinic_lab,cru,
+access_clinic_lab_test_manager,clinic.lab.test manager,clinic.lab.test,scidecs_clinic.group_clinic_manager,cru,
+rule_clinic_lab_test_company,clinic.lab.test multi-company,clinic.lab.test,,crud,"[('company_id', 'in', company_ids + [False])]"
+access_clinic_lab_parameter_clinical,clinic.lab.parameter clinical,clinic.lab.parameter,scidecs_clinic.group_clinic_clinical,r,
+access_clinic_lab_parameter_lab,clinic.lab.parameter lab,clinic.lab.parameter,scidecs_clinic.group_clinic_lab,crud,
+access_clinic_lab_parameter_manager,clinic.lab.parameter manager,clinic.lab.parameter,scidecs_clinic.group_clinic_manager,crud,
+access_clinic_lab_range_clinical,clinic.lab.range clinical,clinic.lab.range,scidecs_clinic.group_clinic_clinical,r,
+access_clinic_lab_range_lab,clinic.lab.range lab,clinic.lab.range,scidecs_clinic.group_clinic_lab,crud,
+access_clinic_lab_range_manager,clinic.lab.range manager,clinic.lab.range,scidecs_clinic.group_clinic_manager,crud,
+access_clinic_lab_order_nurse,clinic.lab.order nurse,clinic.lab.order,scidecs_clinic.group_clinic_nurse,r,
+access_clinic_lab_order_doctor,clinic.lab.order doctor,clinic.lab.order,scidecs_clinic.group_clinic_doctor,cru,
+access_clinic_lab_order_lab,clinic.lab.order lab,clinic.lab.order,scidecs_clinic.group_clinic_lab,cru,
+rule_clinic_lab_order_company,clinic.lab.order multi-company,clinic.lab.order,,crud,"[('company_id', 'in', company_ids)]"
+access_clinic_lab_result_nurse,clinic.lab.result nurse,clinic.lab.result,scidecs_clinic.group_clinic_nurse,r,
+access_clinic_lab_result_lab,clinic.lab.result lab,clinic.lab.result,scidecs_clinic.group_clinic_lab,ru,
+rule_clinic_lab_result_company,clinic.lab.result multi-company,clinic.lab.result,,crud,"[('order_id.company_id', 'in', company_ids)]"
+access_clinic_ward_user,clinic.ward user,clinic.ward,scidecs_clinic.group_clinic_user,r,
+access_clinic_ward_manager,clinic.ward manager,clinic.ward,scidecs_clinic.group_clinic_manager,cru,
+rule_clinic_ward_company,clinic.ward multi-company,clinic.ward,,crud,"[('company_id', 'in', company_ids)]"
+access_clinic_bed_user,clinic.bed user,clinic.bed,scidecs_clinic.group_clinic_user,r,
+access_clinic_bed_manager,clinic.bed manager,clinic.bed,scidecs_clinic.group_clinic_manager,cru,
+rule_clinic_bed_company,clinic.bed multi-company,clinic.bed,,crud,"[('company_id', 'in', company_ids)]"
+access_clinic_admission_reception,clinic.admission reception,clinic.admission,scidecs_clinic.group_clinic_reception,r,
+access_clinic_admission_nurse,clinic.admission nurse,clinic.admission,scidecs_clinic.group_clinic_nurse,cru,
+rule_clinic_admission_company,clinic.admission multi-company,clinic.admission,,crud,"[('company_id', 'in', company_ids)]"
+access_clinic_bed_stay_reception,clinic.bed.stay reception,clinic.bed.stay,scidecs_clinic.group_clinic_reception,r,
+access_clinic_bed_stay_nurse,clinic.bed.stay nurse,clinic.bed.stay,scidecs_clinic.group_clinic_nurse,r,
+rule_clinic_bed_stay_company,clinic.bed.stay multi-company,clinic.bed.stay,,crud,"[('company_id', 'in', company_ids)]"
+access_clinic_slot_wizard_reception,clinic.slot.wizard reception,clinic.slot.wizard,scidecs_clinic.group_clinic_reception,crud,
+access_clinic_slot_wizard_nurse,clinic.slot.wizard nurse,clinic.slot.wizard,scidecs_clinic.group_clinic_nurse,crud,
+rule_clinic_slot_wizard_company,clinic.slot.wizard multi-company,clinic.slot.wizard,,crud,"[('company_id', 'in', company_ids)]"
+access_clinic_slot_wizard_line_reception,clinic.slot.wizard.line reception,clinic.slot.wizard.line,scidecs_clinic.group_clinic_reception,crud,
+access_clinic_slot_wizard_line_nurse,clinic.slot.wizard.line nurse,clinic.slot.wizard.line,scidecs_clinic.group_clinic_nurse,crud,
+rule_clinic_slot_wizard_line_company,clinic.slot.wizard.line multi-company,clinic.slot.wizard.line,,crud,"[('wizard_id.company_id', 'in', company_ids)]"
+access_clinic_transfer_wizard_nurse,clinic.transfer.wizard nurse,clinic.transfer.wizard,scidecs_clinic.group_clinic_nurse,crud,
+rule_clinic_transfer_wizard_company,clinic.transfer.wizard multi-company,clinic.transfer.wizard,,crud,"[('admission_id.company_id', 'in', company_ids)]"

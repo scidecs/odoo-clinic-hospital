@@ -156,7 +156,9 @@ class ScidecsUsage(models.AbstractModel):
     @api.model
     def _stats(self):
         """Record counts for this app. Never names, amounts or other business data."""
-        return {}
+        names = ("patient", "doctor", "appointment", "visit", "prescription", "dispense", "lab.test", "lab.order",
+                 "bed", "admission", "charge", "diagnosis")
+        return {name.replace(".", "_"): self._count("clinic." + name) for name in names}
 
     # ------------------------------------------------------------------ payload
     @api.model
