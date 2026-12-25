@@ -29,7 +29,7 @@
                     <div class="oe_title"><h1><field name="patient_id" readonly="id" options="{'no_create': True}"/></h1>
                         <div class="text-muted"><field name="age" class="oe_inline"/> <field name="sex" class="oe_inline ms-2"/></div></div>
                     <group>
-                        <group><field name="first_bed_id" invisible="state != 'draft'" options="{'no_create': True}"/><field name="bed_id" invisible="state != 'admitted'"/><field name="doctor_id" readonly="state not in ('draft', 'admitted')"/><field name="guardian"/><field name="guardian_phone" widget="phone"/></group>
+                        <group><field name="first_bed_id" invisible="state != 'draft'" options="{'no_create': True}"/><field name="bed_id" invisible="state != 'admitted'"/><field name="doctor_id" readonly="state not in ('draft', 'admitted')"/><field name="guardian" invisible="not guardian"/><field name="guardian_phone" widget="phone" invisible="not guardian_phone"/></group>
                         <group><field name="name" invisible="not name"/><field name="admitted_on" invisible="not admitted_on"/><field name="discharged_on" invisible="not discharged_on"/><field name="signed_by_id" invisible="not signed_by_id"/></group>
                     </group>
                     <group groups="scidecs_clinic.group_clinic_nurse"><field name="reason" readonly="state not in ('draft', 'admitted')"/></group>

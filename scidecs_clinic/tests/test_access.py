@@ -45,6 +45,14 @@ class TestAccess(ClinicCommon):
         arch = self.model("reception", "clinic.patient").get_view(view_type="form")["arch"]
         self.assertNotIn("allergy", arch)
 
+    def test_administrator_opens_doctor_with_days_off(self):
+        appointment = self.book()
+        leave = self.env["clinic.doctor.leave"].create({
+            "doctor_id": self.doctor.id, "date_from": appointment.start, "date_to": appointment.stop})
+        self.env.invalidate_all()
+        seen = self.as_("manager", leave).read(["booked_count"])
+        self.assertEqual(seen[0]["booked_count"], 1)
+
     def test_nothing_is_deleted(self):
         visit = self.open_visit()
         for record in (visit, visit.sudo().appointment_id, self.patient):
