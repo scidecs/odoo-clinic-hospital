@@ -37,7 +37,7 @@ class ClinicAppointment(models.Model):
     minutes = fields.Integer(compute="_compute_minutes", store=True, readonly=False)
     stop = fields.Datetime(string="Until", compute="_compute_stop", store=True, index=True)
     note = fields.Char(string="Booking Note", help="Reception and billing can read this. Don't write medical details here.")
-    state = fields.Selection([
+    state = fields.Selection(string="Status", selection=[
         ("booked", "Booked"), ("arrived", "Waiting"), ("in_visit", "With Doctor"), ("done", "Done"),
         ("cancelled", "Cancelled"), ("no_show", "No-show"),
     ], default="booked", required=True, readonly=True, copy=False, index=True, tracking=True,
