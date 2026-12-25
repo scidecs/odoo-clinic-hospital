@@ -1,0 +1,435 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made-up people, medicines and numbers. The reference ranges only show how the screens work: enter your own. -->
+<odoo noupdate="1">
+
+    <record id="demo_dep_0" model="clinic.department">
+        <field name="name">General Medicine</field>
+        <field name="sequence" eval="0"/>
+    </record>
+
+    <record id="demo_dep_1" model="clinic.department">
+        <field name="name">Children</field>
+        <field name="sequence" eval="1"/>
+    </record>
+
+    <record id="demo_dep_2" model="clinic.department">
+        <field name="name">Orthopaedics</field>
+        <field name="sequence" eval="2"/>
+    </record>
+
+    <record id="demo_doctor_0" model="clinic.doctor">
+        <field name="name">Dr. Asha Demo</field>
+        <field name="code">A</field>
+        <field name="qualification">MBBS, MD (demo)</field>
+        <field name="registration_no">DEMO-0001</field>
+        <field name="room">1</field>
+        <field name="department_id" ref="demo_dep_0"/>
+        <field name="fee" eval="600"/>
+        <field name="followup_fee" eval="200"/>
+        <field name="schedule_ids" eval="[(0, 0, {'weekday': str(d), 'hour_from': f, 'hour_to': t}) for d in range(7) for f, t in ((8, 13), (14, 21))]"/>
+    </record>
+
+    <record id="demo_doctor_1" model="clinic.doctor">
+        <field name="name">Dr. Kiran Example</field>
+        <field name="code">K</field>
+        <field name="qualification">MBBS, DCH (demo)</field>
+        <field name="registration_no">DEMO-0002</field>
+        <field name="room">2</field>
+        <field name="department_id" ref="demo_dep_1"/>
+        <field name="fee" eval="500"/>
+        <field name="followup_fee" eval="200"/>
+        <field name="schedule_ids" eval="[(0, 0, {'weekday': str(d), 'hour_from': f, 'hour_to': t}) for d in range(7) for f, t in ((8, 13), (14, 21))]"/>
+    </record>
+
+    <record id="demo_doctor_2" model="clinic.doctor">
+        <field name="name">Dr. Nisha Sample</field>
+        <field name="code">N</field>
+        <field name="qualification">MBBS, MS (demo)</field>
+        <field name="registration_no">DEMO-0003</field>
+        <field name="room">3</field>
+        <field name="department_id" ref="demo_dep_2"/>
+        <field name="fee" eval="700"/>
+        <field name="followup_fee" eval="200"/>
+        <field name="schedule_ids" eval="[(0, 0, {'weekday': str(d), 'hour_from': f, 'hour_to': t}) for d in range(7) for f, t in ((8, 13), (14, 21))]"/>
+    </record>
+
+    <record id="demo_patient_0" model="clinic.patient">
+        <field name="name">Ravi Sample</field>
+        <field name="sex">male</field>
+        <field name="birth_date" eval="(DateTime.today() - relativedelta(years=46, months=1)).strftime('%Y-%m-%d')"/>
+        <field name="phone">+91 00000 00001</field>
+        <field name="city">Demo Nagar</field>
+        <field name="blood_group">A+</field>
+    </record>
+
+    <record id="demo_patient_1" model="clinic.patient">
+        <field name="name">Meena Example</field>
+        <field name="sex">female</field>
+        <field name="birth_date" eval="(DateTime.today() - relativedelta(years=34, months=2)).strftime('%Y-%m-%d')"/>
+        <field name="phone">+91 00000 00002</field>
+        <field name="city">Demo Nagar</field>
+        <field name="blood_group">O+</field>
+        <field name="no_known_allergies" eval="True"/>
+    </record>
+
+    <record id="demo_patient_2" model="clinic.patient">
+        <field name="name">Baby Tara Demo</field>
+        <field name="sex">female</field>
+        <field name="birth_date" eval="(DateTime.today() - relativedelta(years=1, months=3)).strftime('%Y-%m-%d')"/>
+        <field name="phone">+91 00000 00003</field>
+        <field name="city">Demo Nagar</field>
+        <field name="guardian">Parent of Baby Tara Demo</field>
+        <field name="guardian_phone">+91 00000 00102</field>
+    </record>
+
+    <record id="demo_patient_3" model="clinic.patient">
+        <field name="name">Arjun Testwala</field>
+        <field name="sex">male</field>
+        <field name="birth_date" eval="(DateTime.today() - relativedelta(years=61, months=4)).strftime('%Y-%m-%d')"/>
+        <field name="phone">+91 00000 00004</field>
+        <field name="city">Demo Nagar</field>
+        <field name="blood_group">B+</field>
+    </record>
+
+    <record id="demo_patient_4" model="clinic.patient">
+        <field name="name">Leela Placeholder</field>
+        <field name="sex">female</field>
+        <field name="birth_date" eval="(DateTime.today() - relativedelta(years=28, months=5)).strftime('%Y-%m-%d')"/>
+        <field name="phone">+91 00000 00005</field>
+        <field name="city">Demo Nagar</field>
+        <field name="blood_group">AB+</field>
+        <field name="no_known_allergies" eval="True"/>
+    </record>
+
+    <record id="demo_patient_5" model="clinic.patient">
+        <field name="name">Farid Demo</field>
+        <field name="sex">male</field>
+        <field name="birth_date" eval="(DateTime.today() - relativedelta(years=52, months=6)).strftime('%Y-%m-%d')"/>
+        <field name="phone">+91 00000 00006</field>
+        <field name="city">Demo Nagar</field>
+        <field name="blood_group">O-</field>
+    </record>
+
+    <record id="demo_patient_6" model="clinic.patient">
+        <field name="name">Grace Example</field>
+        <field name="sex">female</field>
+        <field name="birth_date" eval="(DateTime.today() - relativedelta(years=67, months=7)).strftime('%Y-%m-%d')"/>
+        <field name="phone">+91 00000 00007</field>
+        <field name="city">Demo Nagar</field>
+        <field name="blood_group">A-</field>
+    </record>
+
+    <record id="demo_patient_7" model="clinic.patient">
+        <field name="name">Dev Sample</field>
+        <field name="sex">male</field>
+        <field name="birth_date" eval="(DateTime.today() - relativedelta(years=9, months=8)).strftime('%Y-%m-%d')"/>
+        <field name="phone">+91 00000 00008</field>
+        <field name="city">Demo Nagar</field>
+        <field name="blood_group">B+</field>
+        <field name="guardian">Parent of Dev Sample</field>
+        <field name="guardian_phone">+91 00000 00107</field>
+    </record>
+
+    <record id="demo_allergy_0" model="clinic.allergy">
+        <field name="patient_id" ref="demo_patient_0"/>
+        <field name="name">Examplicillin</field>
+        <field name="reaction">Skin rash</field>
+        <field name="severity">3</field>
+    </record>
+
+    <record id="demo_allergy_1" model="clinic.allergy">
+        <field name="patient_id" ref="demo_patient_6"/>
+        <field name="name">Peanuts</field>
+        <field name="reaction">Swelling</field>
+        <field name="severity">2</field>
+    </record>
+
+    <record id="demo_diagnosis_0" model="clinic.diagnosis">
+        <field name="code">D01</field>
+        <field name="name">Fever (demo entry)</field>
+    </record>
+
+    <record id="demo_diagnosis_1" model="clinic.diagnosis">
+        <field name="code">D02</field>
+        <field name="name">Cough (demo entry)</field>
+    </record>
+
+    <record id="demo_diagnosis_2" model="clinic.diagnosis">
+        <field name="code">D03</field>
+        <field name="name">Ankle sprain (demo entry)</field>
+    </record>
+
+    <record id="demo_diagnosis_3" model="clinic.diagnosis">
+        <field name="code">D04</field>
+        <field name="name">Routine check-up (demo entry)</field>
+    </record>
+
+    <record id="demo_medicine_0" model="product.product">
+        <field name="name">Demozol 500 mg tablet</field>
+        <field name="clinic_medicine" eval="True"/>
+        <field name="clinic_generic">Demozol</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">lot</field>
+        <field name="use_expiration_date" eval="True"/>
+        <field name="list_price" eval="4"/>
+        <field name="standard_price" eval="2.4"/>
+    </record>
+
+    <record id="demo_lot_0_0" model="stock.lot">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="name">DZ-101</field>
+        <field name="product_id" ref="demo_medicine_0"/>
+        <field name="expiration_date" eval="(DateTime.now() + relativedelta(days=45)).strftime('%Y-%m-%d %H:%M:%S')"/>
+    </record>
+
+    <record id="demo_quant_0_0" model="stock.quant">
+        <field name="product_id" ref="demo_medicine_0"/>
+        <field name="lot_id" ref="demo_lot_0_0"/>
+        <field name="location_id" ref="stock.stock_location_stock"/>
+        <field name="inventory_quantity" eval="25"/>
+    </record>
+
+    <record id="demo_lot_0_1" model="stock.lot">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="name">DZ-118</field>
+        <field name="product_id" ref="demo_medicine_0"/>
+        <field name="expiration_date" eval="(DateTime.now() + relativedelta(days=420)).strftime('%Y-%m-%d %H:%M:%S')"/>
+    </record>
+
+    <record id="demo_quant_0_1" model="stock.quant">
+        <field name="product_id" ref="demo_medicine_0"/>
+        <field name="lot_id" ref="demo_lot_0_1"/>
+        <field name="location_id" ref="stock.stock_location_stock"/>
+        <field name="inventory_quantity" eval="400"/>
+    </record>
+
+    <record id="demo_medicine_1" model="product.product">
+        <field name="name">Examplicillin 250 mg capsule</field>
+        <field name="clinic_medicine" eval="True"/>
+        <field name="clinic_generic">Examplicillin</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">lot</field>
+        <field name="use_expiration_date" eval="True"/>
+        <field name="list_price" eval="9"/>
+        <field name="standard_price" eval="5.4"/>
+    </record>
+
+    <record id="demo_lot_1_0" model="stock.lot">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="name">EX-204</field>
+        <field name="product_id" ref="demo_medicine_1"/>
+        <field name="expiration_date" eval="(DateTime.now() + relativedelta(days=300)).strftime('%Y-%m-%d %H:%M:%S')"/>
+    </record>
+
+    <record id="demo_quant_1_0" model="stock.quant">
+        <field name="product_id" ref="demo_medicine_1"/>
+        <field name="lot_id" ref="demo_lot_1_0"/>
+        <field name="location_id" ref="stock.stock_location_stock"/>
+        <field name="inventory_quantity" eval="250"/>
+    </record>
+
+    <record id="demo_medicine_2" model="product.product">
+        <field name="name">Samplofen 400 mg tablet</field>
+        <field name="clinic_medicine" eval="True"/>
+        <field name="clinic_generic">Samplofen</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">lot</field>
+        <field name="use_expiration_date" eval="True"/>
+        <field name="list_price" eval="6"/>
+        <field name="standard_price" eval="3.6"/>
+    </record>
+
+    <record id="demo_lot_2_0" model="stock.lot">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="name">SF-331</field>
+        <field name="product_id" ref="demo_medicine_2"/>
+        <field name="expiration_date" eval="(DateTime.now() + relativedelta(days=12)).strftime('%Y-%m-%d %H:%M:%S')"/>
+    </record>
+
+    <record id="demo_quant_2_0" model="stock.quant">
+        <field name="product_id" ref="demo_medicine_2"/>
+        <field name="lot_id" ref="demo_lot_2_0"/>
+        <field name="location_id" ref="stock.stock_location_stock"/>
+        <field name="inventory_quantity" eval="30"/>
+    </record>
+
+    <record id="demo_lot_2_1" model="stock.lot">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="name">SF-347</field>
+        <field name="product_id" ref="demo_medicine_2"/>
+        <field name="expiration_date" eval="(DateTime.now() + relativedelta(days=510)).strftime('%Y-%m-%d %H:%M:%S')"/>
+    </record>
+
+    <record id="demo_quant_2_1" model="stock.quant">
+        <field name="product_id" ref="demo_medicine_2"/>
+        <field name="lot_id" ref="demo_lot_2_1"/>
+        <field name="location_id" ref="stock.stock_location_stock"/>
+        <field name="inventory_quantity" eval="300"/>
+    </record>
+
+    <record id="demo_medicine_3" model="product.product">
+        <field name="name">Testamine syrup 100 ml</field>
+        <field name="clinic_medicine" eval="True"/>
+        <field name="clinic_generic">Testamine</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">lot</field>
+        <field name="use_expiration_date" eval="True"/>
+        <field name="list_price" eval="85"/>
+        <field name="standard_price" eval="51.0"/>
+    </record>
+
+    <record id="demo_lot_3_0" model="stock.lot">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="name">TS-012</field>
+        <field name="product_id" ref="demo_medicine_3"/>
+        <field name="expiration_date" eval="(DateTime.now() + relativedelta(days=200)).strftime('%Y-%m-%d %H:%M:%S')"/>
+    </record>
+
+    <record id="demo_quant_3_0" model="stock.quant">
+        <field name="product_id" ref="demo_medicine_3"/>
+        <field name="lot_id" ref="demo_lot_3_0"/>
+        <field name="location_id" ref="stock.stock_location_stock"/>
+        <field name="inventory_quantity" eval="40"/>
+    </record>
+
+    <function model="stock.quant" name="action_apply_inventory">
+        <value eval="[ref('demo_quant_0_0'), ref('demo_quant_0_1'), ref('demo_quant_1_0'), ref('demo_quant_2_0'), ref('demo_quant_2_1'), ref('demo_quant_3_0')]"/>
+    </function>
+
+    <record id="demo_test_0" model="clinic.lab.test">
+        <field name="name">Blood Count (demo)</field>
+        <field name="code">BC</field>
+        <field name="sample">blood</field>
+        <field name="price" eval="350"/>
+    </record>
+
+    <record id="demo_value_0_0" model="clinic.lab.parameter">
+        <field name="test_id" ref="demo_test_0"/>
+        <field name="name">Haemoglobin</field>
+        <field name="sequence" eval="0"/>
+        <field name="unit">g/dL</field>
+        <field name="kind">number</field>
+        <field name="range_ids" eval="[(0, 0, {'sex': 'male', 'low': 13, 'high': 17}), (0, 0, {'sex': 'female', 'low': 12, 'high': 15})]"/>
+    </record>
+
+    <record id="demo_value_0_1" model="clinic.lab.parameter">
+        <field name="test_id" ref="demo_test_0"/>
+        <field name="name">White Cells</field>
+        <field name="sequence" eval="1"/>
+        <field name="unit">10^9/L</field>
+        <field name="kind">number</field>
+        <field name="range_ids" eval="[(0, 0, {'sex': 'any', 'low': 4, 'high': 11})]"/>
+    </record>
+
+    <record id="demo_value_0_2" model="clinic.lab.parameter">
+        <field name="test_id" ref="demo_test_0"/>
+        <field name="name">Platelets</field>
+        <field name="sequence" eval="2"/>
+        <field name="unit">10^9/L</field>
+        <field name="kind">number</field>
+        <field name="range_ids" eval="[(0, 0, {'sex': 'any', 'low': 150, 'high': 450})]"/>
+    </record>
+
+    <record id="demo_test_1" model="clinic.lab.test">
+        <field name="name">Fasting Glucose (demo)</field>
+        <field name="code">FG</field>
+        <field name="sample">blood</field>
+        <field name="price" eval="120"/>
+    </record>
+
+    <record id="demo_value_1_0" model="clinic.lab.parameter">
+        <field name="test_id" ref="demo_test_1"/>
+        <field name="name">Glucose</field>
+        <field name="sequence" eval="0"/>
+        <field name="unit">mg/dL</field>
+        <field name="kind">number</field>
+        <field name="range_ids" eval="[(0, 0, {'sex': 'any', 'low': 70, 'high': 100})]"/>
+    </record>
+
+    <record id="demo_test_2" model="clinic.lab.test">
+        <field name="name">Urine Check (demo)</field>
+        <field name="code">UC</field>
+        <field name="sample">urine</field>
+        <field name="price" eval="150"/>
+    </record>
+
+    <record id="demo_value_2_0" model="clinic.lab.parameter">
+        <field name="test_id" ref="demo_test_2"/>
+        <field name="name">Protein</field>
+        <field name="sequence" eval="0"/>
+        <field name="kind">text</field>
+        <field name="range_ids" eval="[(0, 0, {'bound': 'text', 'text': 'Negative'})]"/>
+    </record>
+
+    <record id="demo_value_2_1" model="clinic.lab.parameter">
+        <field name="test_id" ref="demo_test_2"/>
+        <field name="name">Glucose</field>
+        <field name="sequence" eval="1"/>
+        <field name="kind">text</field>
+        <field name="range_ids" eval="[(0, 0, {'bound': 'text', 'text': 'Negative'})]"/>
+    </record>
+
+    <record id="demo_ward_0" model="clinic.ward">
+        <field name="name">General Ward</field>
+        <field name="sequence" eval="0"/>
+    </record>
+
+    <record id="demo_bed_0_0" model="clinic.bed">
+        <field name="ward_id" ref="demo_ward_0"/>
+        <field name="name">G1</field>
+        <field name="sequence" eval="0"/>
+        <field name="rate" eval="800"/>
+    </record>
+
+    <record id="demo_bed_0_1" model="clinic.bed">
+        <field name="ward_id" ref="demo_ward_0"/>
+        <field name="name">G2</field>
+        <field name="sequence" eval="1"/>
+        <field name="rate" eval="800"/>
+    </record>
+
+    <record id="demo_bed_0_2" model="clinic.bed">
+        <field name="ward_id" ref="demo_ward_0"/>
+        <field name="name">G3</field>
+        <field name="sequence" eval="2"/>
+        <field name="rate" eval="800"/>
+    </record>
+
+    <record id="demo_bed_0_3" model="clinic.bed">
+        <field name="ward_id" ref="demo_ward_0"/>
+        <field name="name">G4</field>
+        <field name="sequence" eval="3"/>
+        <field name="rate" eval="800"/>
+    </record>
+
+    <record id="demo_ward_1" model="clinic.ward">
+        <field name="name">Private Rooms</field>
+        <field name="sequence" eval="1"/>
+    </record>
+
+    <record id="demo_bed_1_0" model="clinic.bed">
+        <field name="ward_id" ref="demo_ward_1"/>
+        <field name="name">P1</field>
+        <field name="sequence" eval="0"/>
+        <field name="rate" eval="2500"/>
+    </record>
+
+    <record id="demo_bed_1_1" model="clinic.bed">
+        <field name="ward_id" ref="demo_ward_1"/>
+        <field name="name">P2</field>
+        <field name="sequence" eval="1"/>
+        <field name="rate" eval="2500"/>
+    </record>
+
+    <record id="demo_bed_1_2" model="clinic.bed">
+        <field name="ward_id" ref="demo_ward_1"/>
+        <field name="name">P3</field>
+        <field name="sequence" eval="2"/>
+        <field name="rate" eval="2500"/>
+    </record>
+
+</odoo>
