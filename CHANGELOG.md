@@ -1,0 +1,16 @@
+# Changelog
+
+## 1.0.0 (December 2026)
+
+First release for Odoo 17, 18, 19 and 20.
+
+- Patients with allergies, duplicate hints and age or date of birth
+- Doctors with working hours, days off, fees and follow-up fees
+- Appointments without double booking, walk-ins, queue tokens and a waiting room screen
+- Outpatient visits with vital signs, diagnosis, notes, signature and print-out
+- Prescriptions, pharmacy hand-outs by batch and expiry date, and take-backs
+- Laboratory orders, results with your own reference ranges, approval and corrected reports
+- Wards, beds, admissions, moves and discharge summaries
+- Charges that become draft Odoo invoices
+- Seven roles, locked records and an access log
+- Usage reporting and update alerts, which can be switched off

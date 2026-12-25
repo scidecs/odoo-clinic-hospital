@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="module_category_clinic" model="ir.module.category">
+        <field name="name">Clinic</field>
+        <field name="description">Roles of the Clinic app. Give a user every role they work in.</field>
+        <field name="sequence">19</field>
+    </record>
+
+    <!-- Everyone who works in the clinic: patient contact details, doctors and beds. No medical data. -->
+    <record id="group_clinic_user" model="res.groups">
+        <field name="name">Clinic: Basic Access</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+    <!-- Given by the nurse, doctor, pharmacy and laboratory roles: blood group and allergies. -->
+    <record id="group_clinic_clinical" model="res.groups">
+        <field name="name">Clinic: Allergies</field>
+        <field name="implied_ids" eval="[(4, ref('group_clinic_user'))]"/>
+    </record>
+
+    <record id="group_clinic_reception" model="res.groups">
+        <field name="name">Reception</field>
+        <field name="comment">Registers patients, books and receives them. Can't see medical records.</field>
+        <field name="implied_ids" eval="[(4, ref('group_clinic_user'))]"/>
+    </record>
+    <record id="group_clinic_nurse" model="res.groups">
+        <field name="name">Nurse</field>
+        <field name="comment">Reads medical records; records vital signs, allergies and notes; admits and moves inpatients.</field>
+        <field name="implied_ids" eval="[(4, ref('group_clinic_clinical'))]"/>
+    </record>
+    <record id="group_clinic_doctor" model="res.groups">
+        <field name="name">Doctor</field>
+        <field name="comment">Writes and signs visits, prescriptions and discharges, and orders lab tests.</field>
+        <field name="implied_ids" eval="[(4, ref('group_clinic_nurse'))]"/>
+    </record>
+    <record id="group_clinic_pharmacist" model="res.groups">
+        <field name="name">Pharmacy</field>
+        <field name="comment">Reads prescriptions and allergies and hands out medicines from stock.</field>
+        <field name="implied_ids" eval="[(4, ref('group_clinic_clinical')), (4, ref('stock.group_stock_user')), (4, ref('stock.group_production_lot'))]"/>
+    </record>
+    <record id="group_clinic_lab" model="res.groups">
+        <field name="name">Laboratory</field>
+        <field name="comment">Takes samples, enters results and approves lab reports.</field>
+        <field name="implied_ids" eval="[(4, ref('group_clinic_clinical'))]"/>
+    </record>
+    <record id="group_clinic_billing" model="res.groups">
+        <field name="name">Billing</field>
+        <field name="comment">Turns charges into invoices. Can't see medical records.</field>
+        <field name="implied_ids" eval="[(4, ref('group_clinic_user')), (4, ref('account.group_account_invoice'))]"/>
+    </record>
+    <record id="group_clinic_manager" model="res.groups">
+        <field name="name">Clinic Administrator</field>
+        <field name="comment">Sets up doctors, beds and lab tests and reads the access log. Can't see medical records.</field>
+        <field name="implied_ids" eval="[(4, ref('group_clinic_user'))]"/>
+    </record>
+
+    <!-- Areas that can be switched off in the settings. They only show or hide menus and buttons. -->
+    <record id="group_clinic_use_pharmacy" model="res.groups">
+        <field name="name">Clinic: Use Pharmacy</field>
+    </record>
+    <record id="group_clinic_use_lab" model="res.groups">
+        <field name="name">Clinic: Use Laboratory</field>
+    </record>
+    <record id="group_clinic_use_beds" model="res.groups">
+        <field name="name">Clinic: Use Inpatients</field>
+    </record>
+    <data noupdate="1">
+        <record id="base.group_user" model="res.groups">
+            <field name="implied_ids" eval="[(4, ref('group_clinic_use_pharmacy')), (4, ref('group_clinic_use_lab')), (4, ref('group_clinic_use_beds'))]"/>
+        </record>
+        <!-- The administrator can try every step at once. Take the medical roles off again before going live. -->
+        <function model="res.groups" name="_clinic_first_roles"/>
+    </data>
+    <function model="res.groups" name="_clinic_show_roles"/>
+</odoo>
