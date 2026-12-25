@@ -26,7 +26,7 @@
                         <div class="text-muted"><field name="age" class="oe_inline"/> <field name="sex" class="oe_inline ms-2"/></div></div>
                     <group><group><field name="doctor_id" readonly="state != 'draft'"/><field name="visit_id" invisible="not visit_id" readonly="1" force_save="1"/><field name="admission_id" invisible="not admission_id" readonly="1" force_save="1"/></group>
                         <group><field name="name" invisible="not name"/><field name="date" readonly="state != 'draft'"/><field name="dispense_state" invisible="state != 'signed'"/><field name="signed_by_id" invisible="not signed_by_id"/></group></group>
-                    <field name="line_ids" readonly="state != 'draft'"><list editable="bottom"><field name="sequence" widget="handle"/><field name="product_id" options="{'no_create': True}" groups="scidecs_clinic.group_clinic_use_pharmacy"/><field name="name"/><field name="generic" optional="show"/><field name="dose" placeholder="1 tablet"/><field name="frequency" placeholder="1-0-1 after food"/><field name="route" optional="show"/><field name="days"/><field name="quantity"/><field name="instructions" optional="show"/><field name="dispensed" column_invisible="parent.state != 'signed'"/></list></field>
+                    <field name="line_ids" readonly="state != 'draft'"><list editable="bottom"><field name="sequence" widget="handle"/><field name="product_id" options="{'no_create': True}" groups="scidecs_clinic.group_clinic_use_pharmacy" column_invisible="parent.state != 'draft'"/><field name="name"/><field name="generic" optional="show"/><field name="dose" placeholder="1 tablet"/><field name="frequency" placeholder="1-0-1 after food"/><field name="route" optional="show"/><field name="days"/><field name="quantity"/><field name="instructions" optional="show"/><field name="dispensed" column_invisible="parent.state != 'signed'"/></list></field>
                     <p class="text-muted small">The app doesn't check doses, interactions or allergies against medicines. That stays with the doctor and the pharmacist.</p>
                     <group><field name="advice" readonly="state != 'draft'"/></group>
                 </sheet>
@@ -104,7 +104,7 @@
         <field name="name">clinic.dispense.list</field>
         <field name="model">clinic.dispense</field>
         <field name="arch" type="xml">
-            <list decoration-muted="state in ('cancelled', 'returned')"><field name="name"/><field name="patient_id"/><field name="prescription_id"/><field name="done_on"/><field name="done_by_id" optional="show"/><field name="currency_id" column_invisible="1"/><field name="amount" sum="Total"/><field name="state" widget="badge" decoration-success="state == 'done'" decoration-info="state == 'draft'"/></list>
+            <list decoration-muted="state in ('cancelled', 'returned')"><field name="name"/><field name="patient_id"/><field name="prescription_id"/><field name="done_on"/><field name="done_by_id" optional="show"/><field name="currency_id" column_invisible="1"/><field name="amount" string="Before Tax" sum="Total"/><field name="state" widget="badge" decoration-success="state == 'done'" decoration-info="state == 'draft'"/></list>
         </field>
     </record>
     <record id="view_dispense_search" model="ir.ui.view">
@@ -154,7 +154,7 @@
         <field name="name">stock.lot.list</field>
         <field name="model">stock.lot</field>
         <field name="arch" type="xml">
-            <list create="0" decoration-danger="product_expiry_alert" decoration-warning="not product_expiry_alert and expiration_date and expiration_date &lt; (context_today() + relativedelta(days=90)).strftime('%Y-%m-%d')" default_order="expiration_date"><field name="product_id"/><field name="name" string="Batch"/><field name="expiration_date" options="{'show_time': False}"/><field name="product_qty" string="In Stock"/><field name="product_expiry_alert" column_invisible="1"/></list>
+            <list create="0" decoration-danger="product_expiry_alert" decoration-warning="not product_expiry_alert and expiration_date and expiration_date &lt; (context_today() + relativedelta(days=90)).strftime('%Y-%m-%d')" default_order="expiration_date"><field name="product_id"/><field name="name" string="Batch"/><field name="expiration_date" string="Expires" options="{'show_time': False}"/><field name="product_qty" string="In Stock"/><field name="product_expiry_alert" column_invisible="1"/></list>
         </field>
     </record>
     <record id="view_batch_search" model="ir.ui.view">
