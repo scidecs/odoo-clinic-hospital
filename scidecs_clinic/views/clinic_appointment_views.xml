@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_appointment_form" model="ir.ui.view">
+        <field name="name">clinic.appointment.form</field>
+        <field name="model">clinic.appointment</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_arrive" string="Patient Is Here" type="object" class="btn-primary" invisible="state != 'booked' or not id"/>
+                    <button name="action_start" string="Start Visit" type="object" class="btn-primary" invisible="state != 'arrived'" groups="scidecs_clinic.group_clinic_doctor"/>
+                    <button name="action_call" string="Call" type="object" invisible="state != 'arrived'"/>
+                    <button name="action_print_token" string="Print Token" type="object" invisible="not token"/>
+                    <button name="action_rebook" string="Book Again" type="object" invisible="state not in ('done', 'cancelled', 'no_show')"/>
+                    <button name="action_no_show" string="No-show" type="object" invisible="state != 'booked' or not id"/>
+                    <button name="action_cancel" string="Cancel Appointment" type="object" invisible="state not in ('booked', 'arrived', 'in_visit') or not id" confirm="Cancel this appointment?"/>
+                    <field name="state" widget="statusbar" statusbar_visible="booked,arrived,in_visit,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_visit" type="object" class="oe_stat_button" icon="fa-stethoscope" string="Visit" invisible="state in ('booked', 'cancelled', 'no_show')" groups="scidecs_clinic.group_clinic_nurse"/>
+                    </div>
+                    <div class="oe_title"><h1><field name="token" invisible="not token"/><field name="name" invisible="token"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="patient_id" readonly="id"/>
+                            <field name="phone" widget="phone"/>
+                            <field name="doctor_id" readonly="state != 'booked'"/>
+                            <field name="department_id"/>
+                            <field name="note"/>
+                        </group>
+                        <group>
+                            <field name="kind" widget="radio" options="{'horizontal': true}" readonly="state != 'booked'"/>
+                            <field name="start" readonly="state != 'booked'"/>
+                            <label for="minutes"/><div><field name="minutes" class="oe_inline" readonly="state != 'booked'"/> minutes</div>
+                            <field name="urgent" readonly="state not in ('booked', 'arrived')"/>
+                            <field name="arrived_on" invisible="not arrived_on"/>
+                            <field name="ahead" invisible="state != 'arrived'"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="fee_charged" invisible="not arrived_on"/>
+                            <field name="is_followup" invisible="not is_followup"/>
+                            <field name="company_id" invisible="1"/><field name="company_id" groups="base.group_multi_company" readonly="id"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter"><field name="message_follower_ids"/><field name="message_ids"/></div>
+            </form>
+        </field>
+    </record>
+    <record id="view_appointment_list" model="ir.ui.view">
+        <field name="name">clinic.appointment.list</field>
+        <field name="model">clinic.appointment</field>
+        <field name="arch" type="xml">
+            <tree decoration-muted="state in ('cancelled', 'no_show')"><field name="start"/><field name="token"/><field name="patient_id"/><field name="phone" optional="show"/><field name="doctor_id"/><field name="kind" optional="show"/><field name="note" optional="show"/><field name="state" widget="badge" decoration-info="state == 'booked'" decoration-warning="state == 'arrived'" decoration-primary="state == 'in_visit'" decoration-success="state == 'done'"/>
+                <button name="action_arrive" string="Here" type="object" icon="fa-check" invisible="state != 'booked'"/></tree>
+        </field>
+    </record>
+    <record id="view_appointment_calendar" model="ir.ui.view">
+        <field name="name">clinic.appointment.calendar</field>
+        <field name="model">clinic.appointment</field>
+        <field name="arch" type="xml">
+            <calendar date_start="start" date_stop="stop" color="doctor_id" mode="week" event_open_popup="1" quick_create="0"><field name="patient_id"/><field name="doctor_id" filters="1"/><field name="state"/></calendar>
+        </field>
+    </record>
+    <record id="view_appointment_kanban" model="ir.ui.view">
+        <field name="name">clinic.appointment.kanban</field>
+        <field name="model">clinic.appointment</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" default_order="urgent desc, token_number, start" records_draggable="0" group_create="0" quick_create="0">
+                <field name="state"/><field name="called_on"/><field name="urgent"/>
+                <templates><t t-name="kanban-box"><div class="oe_kanban_global_click">
+                    <div class="d-flex justify-content-between"><field name="token" class="fs-3 fw-bold"/><span t-if="record.urgent.raw_value" class="badge text-bg-danger align-self-center">Urgent</span></div>
+                    <div><field name="patient_id" class="fw-bold"/></div>
+                    <div><field name="doctor_id" class="text-muted"/></div>
+                    <div class="d-flex justify-content-between"><field name="start" class="text-muted"/><span t-if="record.called_on.raw_value and record.state.raw_value == 'arrived'" class="text-success">Called</span></div>
+                    <footer class="pt-2">
+                        <button name="action_arrive" type="object" class="btn btn-primary btn-sm" t-if="record.state.raw_value == 'booked'">Patient Is Here</button>
+                        <button name="action_call" type="object" class="btn btn-secondary btn-sm" t-if="record.state.raw_value == 'arrived'">Call</button>
+                        <button name="action_start" type="object" class="btn btn-primary btn-sm ms-1" t-if="record.state.raw_value == 'arrived'" groups="scidecs_clinic.group_clinic_doctor">Start Visit</button>
+                        <button name="action_open_visit" type="object" class="btn btn-secondary btn-sm" t-if="record.state.raw_value == 'in_visit'" groups="scidecs_clinic.group_clinic_nurse">Open Visit</button>
+                    </footer>
+                </div></t></templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="view_appointment_pivot" model="ir.ui.view">
+        <field name="name">clinic.appointment.pivot</field>
+        <field name="model">clinic.appointment</field>
+        <field name="arch" type="xml">
+            <pivot><field name="doctor_id" type="row"/><field name="state" type="col"/></pivot>
+        </field>
+    </record>
+    <record id="view_appointment_search" model="ir.ui.view">
+        <field name="name">clinic.appointment.search</field>
+        <field name="model">clinic.appointment</field>
+        <field name="arch" type="xml">
+            <search><field name="patient_id"/><field name="doctor_id"/><field name="token"/><field name="phone"/>
+                <filter name="today" string="Today" domain="[('start', '&gt;=', datetime.datetime.combine(context_today(), datetime.time(0,0,0)).to_utc()), ('start', '&lt;', datetime.datetime.combine(context_today() + datetime.timedelta(days=1), datetime.time(0,0,0)).to_utc())]"/>
+                <filter name="upcoming" string="Upcoming" domain="[('state', '=', 'booked'), ('start', '&gt;=', datetime.datetime.combine(context_today(), datetime.time(0,0,0)).to_utc())]"/>
+                <separator/>
+                <filter name="mine" string="My Patients" domain="[('doctor_id.user_id', '=', uid)]"/>
+                <separator/>
+                <filter name="live" string="Not Cancelled" domain="[('state', 'not in', ('cancelled', 'no_show'))]"/>
+                <group><filter name="by_doctor" string="Doctor" context="{'group_by': 'doctor_id'}"/><filter name="by_state" string="Status" context="{'group_by': 'state'}"/><filter name="by_day" string="Day" context="{'group_by': 'start:day'}"/></group></search>
+        </field>
+    </record>
+    <record id="action_today" model="ir.actions.act_window">
+        <field name="name">Today</field>
+        <field name="res_model">clinic.appointment</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="context">{'search_default_today': 1, 'search_default_live': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Nobody is booked for today</p>
+            <p><b>Getting started:</b> 1. Add a doctor with a fee and working hours under Configuration. 2. Register a patient. 3. Choose Book Appointment or Walk-in on the patient. The patient then appears here.</p>
+            <p>When the patient arrives, choose <b>Patient Is Here</b>: that gives a queue token, opens the visit for the doctor and adds the consultation fee.</p>
+        </field>
+    </record>
+    <record id="action_appointment" model="ir.actions.act_window">
+        <field name="name">Appointments</field>
+        <field name="res_model">clinic.appointment</field>
+        <field name="view_mode">calendar,tree,form,pivot</field>
+        <field name="context">{'search_default_live': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No appointments yet</p>
+            <p>Open a patient and choose Book Appointment to see the free times of a doctor.</p>
+        </field>
+    </record>
+    <record id="action_find_slot" model="ir.actions.server">
+        <field name="name">Find a Free Time</field>
+        <field name="model_id" ref="model_clinic_slot_wizard"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_new()</field>
+    </record>
+    <record id="action_queue_screen" model="ir.actions.act_url">
+        <field name="name">Waiting Room Screen</field>
+        <field name="url">/clinic/queue</field>
+        <field name="target">new</field>
+    </record>
+    <record id="view_slot_wizard_form" model="ir.ui.view">
+        <field name="name">clinic.slot.wizard.form</field>
+        <field name="model">clinic.slot.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group><field name="patient_id"/><field name="note"/></group>
+                    <group><field name="doctor_id" required="1"/><field name="date"/><field name="company_id" invisible="1"/></group>
+                </group>
+                <button name="action_search" string="Show Free Times" type="object" class="btn-primary mb-3"/>
+                <div class="alert alert-warning" role="alert" invisible="not message"><field name="message" nolabel="1"/></div>
+                <field name="line_ids" readonly="1" invisible="not line_ids" nolabel="1">
+                    <tree create="0" delete="0" limit="15"><field name="day"/><field name="start"/><field name="stop" optional="hide"/><button name="action_book" string="Book" type="object" class="btn-primary"/></tree>
+                </field>
+                <footer><button string="Close" special="cancel" class="btn-secondary"/></footer>
+            </form>
+        </field>
+    </record>
+    <template id="queue_screen" name="Waiting room screen">
+        <html>
+            <head><meta charset="utf-8"/><meta http-equiv="refresh" content="15"/><title>Waiting room</title>
+                <style>body{font-family:system-ui,sans-serif;margin:0;background:#101b44;color:#fff}h1{font-weight:600;padding:28px 40px 8px;margin:0;font-size:2.2vw}
+                    table{width:100%;border-collapse:collapse;font-size:2.2vw}th,td{padding:20px 40px;text-align:left;border-top:1px solid #33407a}th{font-size:1.2vw;color:#aab4e6;font-weight:500}.now{font-size:4.2vw;font-weight:700;color:#ffd35c}p{padding:40px;font-size:2vw}</style>
+            </head>
+            <body>
+                <h1 t-out="company.name"/>
+                <p t-if="not rows">Nobody is waiting.</p>
+                <table t-if="rows">
+                    <tr><th>Doctor</th><th>Room</th><th>Now</th><th>Next</th><th>Waiting</th></tr>
+                    <tr t-foreach="rows" t-as="row"><td t-out="row['doctor']"/><td t-out="row['room'] or ''"/><td class="now" t-out="row['now'] or '-'"/><td t-out="', '.join(row['next'])"/><td t-out="row['waiting']"/></tr>
+                </table>
+            </body>
+        </html>
+    </template>
+</odoo>

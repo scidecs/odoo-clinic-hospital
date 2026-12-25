@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_today" name="Today" parent="menu_scidecs_clinic_root" action="action_today" sequence="1" groups="scidecs_clinic.group_clinic_reception,scidecs_clinic.group_clinic_nurse"/>
+    <menuitem id="menu_appointments" name="Appointments" parent="menu_scidecs_clinic_root" sequence="2" groups="scidecs_clinic.group_clinic_reception,scidecs_clinic.group_clinic_nurse"/>
+    <menuitem id="menu_calendar" name="Calendar" parent="menu_appointments" action="action_appointment" sequence="1"/>
+    <menuitem id="menu_find_slot" name="Find a Free Time" parent="menu_appointments" action="action_find_slot" sequence="2"/>
+    <menuitem id="menu_queue_screen" name="Waiting Room Screen" parent="menu_appointments" action="action_queue_screen" sequence="3"/>
+    <menuitem id="menu_patients" name="Patients" parent="menu_scidecs_clinic_root" action="action_patient" sequence="3" groups="scidecs_clinic.group_clinic_user"/>
+    <menuitem id="menu_records" name="Medical Records" parent="menu_scidecs_clinic_root" sequence="4" groups="scidecs_clinic.group_clinic_nurse"/>
+    <menuitem id="menu_visits" name="Visits" parent="menu_records" action="action_visit" sequence="1"/>
+    <menuitem id="menu_prescriptions" name="Prescriptions" parent="menu_records" action="action_prescription" sequence="2"/>
+    <menuitem id="menu_beds" name="Inpatients" parent="menu_scidecs_clinic_root" sequence="5" groups="scidecs_clinic.group_clinic_use_beds"/>
+    <menuitem id="menu_bed_board" name="Bed Board" parent="menu_beds" action="action_bed" sequence="1" groups="scidecs_clinic.group_clinic_reception,scidecs_clinic.group_clinic_nurse"/>
+    <menuitem id="menu_admissions" name="Admissions" parent="menu_beds" action="action_admission" sequence="2" groups="scidecs_clinic.group_clinic_reception,scidecs_clinic.group_clinic_nurse"/>
+    <menuitem id="menu_pharmacy" name="Pharmacy" parent="menu_scidecs_clinic_root" sequence="6" groups="scidecs_clinic.group_clinic_use_pharmacy"/>
+    <menuitem id="menu_rx_open" name="Prescriptions to Hand Out" parent="menu_pharmacy" action="action_prescription_open" sequence="1" groups="scidecs_clinic.group_clinic_pharmacist"/>
+    <menuitem id="menu_dispense" name="Dispensing" parent="menu_pharmacy" action="action_dispense" sequence="2" groups="scidecs_clinic.group_clinic_pharmacist"/>
+    <menuitem id="menu_medicines" name="Medicines" parent="menu_pharmacy" action="action_medicine" sequence="3" groups="scidecs_clinic.group_clinic_pharmacist,scidecs_clinic.group_clinic_manager"/>
+    <menuitem id="menu_batches" name="Batches and Expiry" parent="menu_pharmacy" action="action_batch" sequence="4" groups="scidecs_clinic.group_clinic_pharmacist"/>
+    <menuitem id="menu_lab" name="Laboratory" parent="menu_scidecs_clinic_root" sequence="7" groups="scidecs_clinic.group_clinic_use_lab"/>
+    <menuitem id="menu_lab_orders" name="Lab Orders" parent="menu_lab" action="action_lab_order" sequence="1" groups="scidecs_clinic.group_clinic_lab,scidecs_clinic.group_clinic_nurse"/>
+    <menuitem id="menu_lab_tests" name="Lab Tests" parent="menu_lab" action="action_lab_test" sequence="2" groups="scidecs_clinic.group_clinic_lab,scidecs_clinic.group_clinic_manager"/>
+    <menuitem id="menu_billing" name="Billing" parent="menu_scidecs_clinic_root" sequence="8" groups="scidecs_clinic.group_clinic_billing"/>
+    <menuitem id="menu_charge_open" name="To Invoice" parent="menu_billing" action="action_charge_open" sequence="1"/>
+    <menuitem id="menu_charges" name="Charges Report" parent="menu_billing" action="action_charge" sequence="2"/>
+    <menuitem id="menu_config" name="Configuration" parent="menu_scidecs_clinic_root" sequence="50" groups="scidecs_clinic.group_clinic_manager"/>
+    <menuitem id="menu_doctors" name="Doctors" parent="menu_config" action="action_doctor" sequence="1"/>
+    <menuitem id="menu_departments" name="Departments" parent="menu_config" action="action_department" sequence="2"/>
+    <menuitem id="menu_wards" name="Wards and Beds" parent="menu_config" action="action_ward" sequence="3" groups="scidecs_clinic.group_clinic_use_beds"/>
+    <menuitem id="menu_diagnosis" name="Diagnosis List" parent="menu_config" action="action_diagnosis" sequence="4"/>
+    <menuitem id="menu_access_log" name="Access Log" parent="menu_config" action="action_access_log" sequence="5"/>
+    <menuitem id="menu_settings" name="Settings" parent="menu_config" action="action_settings" sequence="90" groups="base.group_system"/>
+</odoo>
