@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Small shims so one code base installs on Odoo 17, 18, 19 and 20."""
 from odoo import models, release
+from odoo.exceptions import AccessError
 
 ODOO_MAJOR = int(str(release.version_info[0]).split("~")[-1].split(".")[0])
 
@@ -61,3 +62,24 @@ def is_stocked(product):
 
 # Adding up unit prices or quantities of different things in a grouped list means nothing.
 NO_SUM = {"aggregator" if ODOO_MAJOR >= 18 else "group_operator": False}
+
+# Products without batches have tracking "none", and an empty value from Odoo 20.
+BY_BATCH = ("lot", "serial")
+NO_BATCH = "none" if ODOO_MAJOR < 20 else False
+
+
+def check_domain_fields(records, domain):
+    """Refuse a search on a field the user may not read. Odoo 17 and 18 leave out relations such as
+    ``allergy_ids``, so a receptionist could filter patients by whether they have allergies or visits."""
+    if records.env.su:
+        return
+    if ODOO_MAJOR >= 19:
+        from odoo.fields import Domain
+        names = [c.field_expr for c in Domain(domain).iter_conditions()]
+    else:
+        names = [leaf[0] for leaf in domain if isinstance(leaf, (list, tuple))]
+    allowed = records.user_has_groups if ODOO_MAJOR < 18 else records.env.user.has_groups
+    for name in names:
+        field = records._fields.get(name.split(".")[0]) if isinstance(name, str) else None
+        if field and field.groups and not allowed(field.groups):
+            raise AccessError(records.env._("You can't search by %s.", field._description_string(records.env)))

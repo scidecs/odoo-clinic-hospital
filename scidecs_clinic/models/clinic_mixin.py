@@ -11,7 +11,7 @@ from odoo import api, fields, models
 from odoo.exceptions import UserError
 from odoo.tools import SQL
 
-from .compat import check_access
+from .compat import check_access, check_domain_fields
 
 CHATTER = ("message_", "activity_", "website_message_ids", "rating_")
 LOG_AGAIN_AFTER = timedelta(minutes=15)
@@ -71,6 +71,11 @@ class ClinicLogMixin(models.AbstractModel):
                 "model_label": label, "name": su.display_name, "detail": detail,
                 "patient_id": su._clinic_patient().id, "company_id": su.company_id.id,
             })
+
+    @api.model
+    def _search(self, domain, *args, **kwargs):
+        check_domain_fields(self, domain)
+        return super()._search(domain, *args, **kwargs)
 
     def web_read(self, specification):
         if len(self) == 1 and self.id and "clinic_opened" in specification and not self.env.su:

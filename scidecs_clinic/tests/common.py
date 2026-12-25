@@ -5,7 +5,7 @@ from odoo import SUPERUSER_ID, fields
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
 
 from ..models.clinic_doctor import to_utc
-from ..models.compat import has_group_field, storable_values
+from ..models.compat import NO_BATCH, has_group_field, storable_values
 
 G = "scidecs_clinic.group_clinic_"
 
@@ -77,7 +77,7 @@ class ClinicCommon(AccountTestInvoicingCommon):
     @classmethod
     def make_medicine(cls, name, tracking="lot", price=10):
         return cls.env["product.product"].create({
-            "name": name, **storable_values(cls.env), "tracking": tracking, "clinic_medicine": True, "list_price": price,
+            "name": name, **storable_values(cls.env), "tracking": tracking if tracking != "none" else NO_BATCH, "clinic_medicine": True, "list_price": price,
             "use_expiration_date": tracking == "lot", "taxes_id": [(6, 0, [])]})
 
     @classmethod

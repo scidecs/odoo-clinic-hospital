@@ -3,7 +3,7 @@ from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
 from odoo.tools import float_compare, float_is_zero
 
-from .compat import QTY_DIGITS, check_access, has_field, is_stocked, move_uom_field, storable_values
+from .compat import BY_BATCH, QTY_DIGITS, check_access, has_field, is_stocked, move_uom_field, storable_values
 
 ROUTES = [("oral", "By mouth"), ("topical", "On the skin"), ("eye", "Eye"), ("ear", "Ear"), ("nose", "Nose"),
           ("inhaled", "Inhaled"), ("rectal", "Rectal"), ("vaginal", "Vaginal"), ("sc", "Under the skin (SC)"),
@@ -222,7 +222,7 @@ class ClinicDispense(models.Model):
             free = quant.quantity - quant.reserved_quantity
             expiry = quant.lot_id.expiration_date
             if float_compare(free, 0, precision_digits=3) > 0:
-                if not (expiry and expiry <= now) and (quant.lot_id or product.tracking == "none"):
+                if not (expiry and expiry <= now) and (quant.lot_id or product.tracking not in BY_BATCH):
                     found.append((expiry or fields.Datetime.to_datetime("9999-12-31"), quant.in_date or now, quant.id, quant, free))
         return [(f[3].location_id, f[3].lot_id, f[4]) for f in sorted(found, key=lambda f: f[:3])]
 
@@ -289,7 +289,7 @@ class ClinicDispense(models.Model):
         for line in self.line_ids:
             if line.quantity <= 0:
                 raise UserError(self.env._("Enter a quantity for %s.", line.product_id.name))
-            if line.product_id.tracking != "none" and not line.lot_id:
+            if line.product_id.tracking in BY_BATCH and not line.lot_id:
                 raise UserError(self.env._("Choose a batch for %s.", line.product_id.name))
             if line.lot_id.expiration_date and line.lot_id.expiration_date <= fields.Datetime.now():
                 raise UserError(self.env._("Batch %(lot)s of %(name)s has expired and can't be handed out.",

@@ -101,8 +101,10 @@ class TestPharmacyBilling(ClinicCommon):
         rx = self.prescribe(visit, self.medicine, 5)
         with self.assertRaises(UserError):
             rx.line_ids.quantity = 50
+        draft = self.model("doctor", "clinic.prescription").create({
+            "patient_id": self.patient.id, "doctor_id": self.doctor.id, "line_ids": [(0, 0, {"product_id": self.medicine.id, "quantity": 5})]})
         with self.assertRaises(AccessError):
-            self.as_("pharmacist", rx).line_ids.quantity = 50
+            self.as_("pharmacist", draft).line_ids.quantity = 50
 
     # ------------------------------------------------------------------ billing
     def invoice_all(self, patient=None):

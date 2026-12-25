@@ -38,7 +38,7 @@
                             <field name="currency_id" invisible="1"/>
                             <field name="fee_charged" invisible="not arrived_on"/>
                             <field name="is_followup" invisible="not is_followup"/>
-                            <field name="company_id" groups="base.group_multi_company" readonly="id"/>
+                            <field name="company_id" invisible="1"/><field name="company_id" groups="base.group_multi_company" readonly="id"/>
                         </group>
                     </group>
                 </sheet>

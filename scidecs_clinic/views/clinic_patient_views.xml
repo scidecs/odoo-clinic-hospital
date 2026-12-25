@@ -39,7 +39,7 @@
                             <field name="phone" widget="phone"/><field name="email" widget="email"/>
                             <field name="street"/><field name="city"/><field name="zip"/>
                             <field name="partner_id" groups="scidecs_clinic.group_clinic_billing"/>
-                            <field name="company_id" groups="base.group_multi_company" readonly="id"/>
+                            <field name="company_id" invisible="1"/><field name="company_id" groups="base.group_multi_company" readonly="id"/>
                         </group>
                     </group>
                     <notebook>

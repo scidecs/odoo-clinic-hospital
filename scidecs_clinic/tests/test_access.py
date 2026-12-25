@@ -37,6 +37,8 @@ class TestAccess(ClinicCommon):
                 patient.read([name])
             with self.assertRaises(AccessError):
                 patient.search([(name, "!=", False)])
+        with self.assertRaises(AccessError):
+            self.model("reception", "clinic.appointment").search([("patient_id.allergy_ids", "!=", False)])
         self.assertNotIn("visit_id", self.as_("reception", appointment).fields_get())
         for name in ("reason", "note_ids", "course", "allergy_summary"):
             self.assertNotIn(name, self.model("reception", "clinic.admission").fields_get())

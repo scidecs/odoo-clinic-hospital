@@ -13,13 +13,13 @@
                     <field name="state" widget="statusbar" statusbar_visible="draft,signed"/>
                 </header>
                 <sheet>
-                <div class="alert alert-danger mb-2 py-2" role="alert" invisible="allergy_state != 'yes'">
+                <div class="alert alert-danger mb-2 py-2" role="alert" invisible="allergy_state != 'yes'" groups="scidecs_clinic.group_clinic_clinical">
                     <i class="fa fa-exclamation-triangle me-2" title="Allergies"/><strong>ALLERGIES: </strong><field name="allergy_summary" nolabel="1" class="oe_inline fw-bold"/>
                 </div>
-                <div class="alert alert-warning mb-2 py-2" role="alert" invisible="allergy_state != 'unknown' or not patient_id">
+                <div class="alert alert-warning mb-2 py-2" role="alert" invisible="allergy_state != 'unknown' or not patient_id" groups="scidecs_clinic.group_clinic_clinical">
                     <i class="fa fa-question-circle me-2" title="Allergies"/>Allergies: not asked yet. Ask the patient and record the answer on the patient.
                 </div>
-                <div class="text-success mb-2" invisible="allergy_state != 'none'"><i class="fa fa-check me-2" title="Allergies"/>No known allergies.</div>
+                <div class="text-success mb-2" invisible="allergy_state != 'none'" groups="scidecs_clinic.group_clinic_clinical"><i class="fa fa-check me-2" title="Allergies"/>No known allergies.</div>
                 <field name="allergy_state" invisible="1"/>
                     <field name="clinic_opened" invisible="1"/><field name="company_id" invisible="1"/>
                     <div class="oe_title"><h1><field name="patient_id" readonly="id or state != 'draft'" options="{'no_create': True}"/></h1>
@@ -81,20 +81,20 @@
                     <field name="state" widget="statusbar" statusbar_visible="draft,done"/>
                 </header>
                 <sheet>
-                <div class="alert alert-danger mb-2 py-2" role="alert" invisible="allergy_state != 'yes'">
+                <div class="alert alert-danger mb-2 py-2" role="alert" invisible="allergy_state != 'yes'" groups="scidecs_clinic.group_clinic_clinical">
                     <i class="fa fa-exclamation-triangle me-2" title="Allergies"/><strong>ALLERGIES: </strong><field name="allergy_summary" nolabel="1" class="oe_inline fw-bold"/>
                 </div>
-                <div class="alert alert-warning mb-2 py-2" role="alert" invisible="allergy_state != 'unknown' or not patient_id">
+                <div class="alert alert-warning mb-2 py-2" role="alert" invisible="allergy_state != 'unknown' or not patient_id" groups="scidecs_clinic.group_clinic_clinical">
                     <i class="fa fa-question-circle me-2" title="Allergies"/>Allergies: not asked yet. Ask the patient and record the answer on the patient.
                 </div>
-                <div class="text-success mb-2" invisible="allergy_state != 'none'"><i class="fa fa-check me-2" title="Allergies"/>No known allergies.</div>
+                <div class="text-success mb-2" invisible="allergy_state != 'none'" groups="scidecs_clinic.group_clinic_clinical"><i class="fa fa-check me-2" title="Allergies"/>No known allergies.</div>
                 <field name="allergy_state" invisible="1"/>
                     <field name="clinic_opened" invisible="1"/><field name="company_id" invisible="1"/><field name="currency_id" invisible="1"/>
                     <div class="alert alert-warning" role="alert" invisible="not missing or state != 'draft'">Not available: <field name="missing" nolabel="1" class="oe_inline"/></div>
                     <div class="oe_title"><h1><field name="patient_id" readonly="id" options="{'no_create': True}"/></h1></div>
                     <group><group><field name="prescription_id" readonly="id" options="{'no_create': True}"/><field name="name" invisible="not name"/></group>
                         <group><field name="done_on" invisible="not done_on"/><field name="done_by_id" invisible="not done_by_id"/><field name="picking_id" invisible="not picking_id"/><field name="return_picking_id" invisible="not return_picking_id"/></group></group>
-                    <field name="line_ids" readonly="state != 'draft'"><list editable="bottom"><field name="tracking" column_invisible="1"/><field name="rx_line_id" column_invisible="1"/><field name="currency_id" column_invisible="1"/><field name="product_id" readonly="rx_line_id" force_save="1" options="{'no_create': True}"/><field name="how_to_use" optional="show"/><field name="lot_id" options="{'no_create': True}" readonly="tracking == 'none'" required="tracking != 'none'"/><field name="expiration_date" options="{'show_time': False}"/><field name="quantity"/><field name="uom_id" groups="uom.group_uom"/><field name="price_unit"/><field name="amount"/></list></field>
+                    <field name="line_ids" readonly="state != 'draft'"><list editable="bottom"><field name="tracking" column_invisible="1"/><field name="rx_line_id" column_invisible="1"/><field name="currency_id" column_invisible="1"/><field name="product_id" readonly="rx_line_id" force_save="1" options="{'no_create': True}"/><field name="how_to_use" optional="show"/><field name="lot_id" options="{'no_create': True}" readonly="tracking not in ('lot', 'serial')" required="tracking in ('lot', 'serial')"/><field name="expiration_date" options="{'show_time': False}"/><field name="quantity"/><field name="uom_id" groups="uom.group_uom"/><field name="price_unit"/><field name="amount"/></list></field>
                     <group class="oe_subtotal_footer"><field name="amount"/></group>
                 </sheet>
             </form>
