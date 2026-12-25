@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.1 (December 2026)
+
+- The *Today* board shows all four steps next to each other on a laptop screen
+- Clearer lists: "Status" as heading, no cut-off headings, wider names in the access log, no repeated columns on signed
+  prescriptions, and reference ranges that name whom they are for
+- Fixed: a clinic administrator without another role could not open a doctor who has days off
+- After an install or upgrade from Apps, an administrator can leave an email or phone number for update alerts and
+  set-up help. It is asked once and can be skipped
+- New store page with every area explained
+
 ## 1.0.0 (December 2026)
 
 First release for Odoo 17, 18, 19 and 20.

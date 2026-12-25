@@ -37,7 +37,7 @@
         <field name="name">clinic.lab.order.list</field>
         <field name="model">clinic.lab.order</field>
         <field name="arch" type="xml">
-            <list decoration-muted="state in ('cancelled', 'replaced')" decoration-bf="urgent"><field name="name"/><field name="ordered_on"/><field name="patient_id"/><field name="test_ids" widget="many2many_tags"/><field name="doctor_id"/><field name="urgent"/><field name="state" widget="badge" decoration-info="state == 'ordered'" decoration-warning="state == 'sampled'" decoration-success="state == 'approved'"/></list>
+            <list decoration-muted="state in ('cancelled', 'replaced')" decoration-bf="urgent"><field name="name" width="125px"/><field name="ordered_on" width="135px"/><field name="patient_id" width="200px"/><field name="test_ids" widget="many2many_tags"/><field name="doctor_id" width="130px"/><field name="urgent" width="70px"/><field name="state" width="115px" widget="badge" decoration-info="state == 'ordered'" decoration-warning="state == 'sampled'" decoration-success="state == 'approved'"/></list>
         </field>
     </record>
     <record id="view_lab_order_search" model="ir.ui.view">
