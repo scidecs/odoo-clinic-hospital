@@ -7,7 +7,7 @@ Clinic & Hospital Manager
 =========================
 Patients, appointments, visits, pharmacy, lab and billing. Free, for Odoo 17, 18, 19 and 20, Community and Enterprise.
 """,
-    "version": "20.0.1.0.0",
+    "version": "20.0.1.0.1",
     "category": "Services",
     "author": "Scidecs",
     "maintainer": "Scidecs",
