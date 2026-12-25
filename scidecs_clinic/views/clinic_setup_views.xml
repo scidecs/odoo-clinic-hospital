@@ -69,7 +69,7 @@
         <field name="name">clinic.doctor.list</field>
         <field name="model">clinic.doctor</field>
         <field name="arch" type="xml">
-            <tree><field name="name"/><field name="department_id"/><field name="room"/><field name="code"/><field name="currency_id" column_invisible="1"/><field name="fee"/><field name="user_id" optional="show"/><field name="company_id" groups="base.group_multi_company" optional="show"/></tree>
+            <tree><field name="name"/><field name="department_id"/><field name="room"/><field name="code"/><field name="currency_id" column_invisible="1"/><field name="fee" string="Fee"/><field name="user_id" optional="show"/><field name="company_id" groups="base.group_multi_company" optional="show"/></tree>
         </field>
     </record>
     <record id="view_doctor_search" model="ir.ui.view">
@@ -128,7 +128,7 @@
         <field name="name">clinic.ward.list</field>
         <field name="model">clinic.ward</field>
         <field name="arch" type="xml">
-            <tree><field name="sequence" widget="handle"/><field name="name"/><field name="bed_count"/><field name="company_id" groups="base.group_multi_company"/></tree>
+            <tree><field name="sequence" widget="handle"/><field name="name"/><field name="bed_count" string="Beds"/><field name="company_id" groups="base.group_multi_company"/></tree>
         </field>
     </record>
     <record id="action_ward" model="ir.actions.act_window">

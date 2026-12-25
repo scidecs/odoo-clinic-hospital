@@ -44,7 +44,7 @@ class ClinicVisit(models.Model):
     appointment_id = fields.Many2one("clinic.appointment", readonly=True, copy=False, ondelete="restrict")
     token = fields.Char(related="appointment_id.token")
     date = fields.Datetime(required=True, default=fields.Datetime.now)
-    state = fields.Selection([("open", "Open"), ("signed", "Signed"), ("cancelled", "Cancelled")],
+    state = fields.Selection(string="Status", selection=[("open", "Open"), ("signed", "Signed"), ("cancelled", "Cancelled")],
                              default="open", required=True, readonly=True, copy=False, index=True, tracking=True)
     signed_by_id = fields.Many2one("res.users", string="Signed By", readonly=True, copy=False)
     signed_on = fields.Datetime(readonly=True, copy=False)

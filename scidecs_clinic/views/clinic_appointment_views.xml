@@ -65,7 +65,7 @@
         <field name="name">clinic.appointment.kanban</field>
         <field name="model">clinic.appointment</field>
         <field name="arch" type="xml">
-            <kanban default_group_by="state" default_order="urgent desc, token_number, start" records_draggable="0" group_create="0" quick_create="0">
+            <kanban class="o_kanban_small_column" default_group_by="state" default_order="urgent desc, token_number, start" records_draggable="0" group_create="0" quick_create="0">
                 <field name="state"/><field name="called_on"/><field name="urgent"/>
                 <templates><t t-name="kanban-box"><div class="oe_kanban_global_click">
                     <div class="d-flex justify-content-between"><field name="token" class="fs-3 fw-bold"/><span t-if="record.urgent.raw_value" class="badge text-bg-danger align-self-center">Urgent</span></div>
@@ -147,7 +147,7 @@
                 <button name="action_search" string="Show Free Times" type="object" class="btn-primary mb-3"/>
                 <div class="alert alert-warning" role="alert" invisible="not message"><field name="message" nolabel="1"/></div>
                 <field name="line_ids" readonly="1" invisible="not line_ids" nolabel="1">
-                    <tree create="0" delete="0" limit="15"><field name="day"/><field name="start"/><field name="stop" optional="hide"/><button name="action_book" string="Book" type="object" class="btn-primary"/></tree>
+                    <tree create="0" delete="0" limit="15"><field name="day" optional="hide"/><field name="start"/><field name="stop" optional="hide"/><button name="action_book" string="Book" type="object" class="btn-primary"/></tree>
                 </field>
                 <footer><button string="Close" special="cancel" class="btn-secondary"/></footer>
             </form>

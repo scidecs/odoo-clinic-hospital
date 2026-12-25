@@ -48,7 +48,7 @@ class ClinicBed(models.Model):
     stay_ids = fields.One2many("clinic.bed.stay", "bed_id")
     admission_id = fields.Many2one("clinic.admission", string="Admission", compute="_compute_admission")
     patient_name = fields.Char(string="Patient", compute="_compute_admission")
-    state = fields.Selection([("free", "Free"), ("taken", "Taken"), ("out", "Out of Use")], compute="_compute_state", store=True)
+    state = fields.Selection(string="Status", selection=[("free", "Free"), ("taken", "Taken"), ("out", "Out of Use")], compute="_compute_state", store=True)
 
     @api.depends("stay_ids.date_to", "stay_ids.bed_id", "out_of_use")
     def _compute_state(self):
@@ -104,7 +104,7 @@ class ClinicAdmission(models.Model):
     first_bed_id = fields.Many2one("clinic.bed", string="Bed for Admission", ondelete="restrict", check_company=True,
                                    domain="[('company_id', '=', company_id), ('state', '=', 'free')]")
     bed_id = fields.Many2one("clinic.bed", string="Bed", compute="_compute_bed_id", store=True)
-    state = fields.Selection([("draft", "Draft"), ("admitted", "Admitted"), ("discharged", "Discharged"), ("cancelled", "Cancelled")],
+    state = fields.Selection(string="Status", selection=[("draft", "Draft"), ("admitted", "Admitted"), ("discharged", "Discharged"), ("cancelled", "Cancelled")],
                              default="draft", required=True, readonly=True, copy=False, index=True, tracking=True)
     admitted_on = fields.Datetime(string="Admitted", readonly=True, copy=False)
     discharged_on = fields.Datetime(string="Discharged", readonly=True, copy=False)
