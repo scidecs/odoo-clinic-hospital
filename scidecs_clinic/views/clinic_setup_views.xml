@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_department_list" model="ir.ui.view">
+        <field name="name">clinic.department.list</field>
+        <field name="model">clinic.department</field>
+        <field name="arch" type="xml">
+            <list editable="bottom"><field name="sequence" widget="handle"/><field name="name"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/><field name="active" widget="boolean_toggle"/></list>
+        </field>
+    </record>
+    <record id="action_department" model="ir.actions.act_window">
+        <field name="name">Departments</field>
+        <field name="res_model">clinic.department</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add your departments</p>
+            <p>For example General Medicine or Dental. Doctors belong to a department.</p>
+        </field>
+    </record>
+    <record id="view_doctor_form" model="ir.ui.view">
+        <field name="name">clinic.doctor.form</field>
+        <field name="model">clinic.doctor</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <field name="image_128" widget="image" class="oe_avatar"/>
+                    <div class="oe_title"><label for="name"/><h1><field name="name" placeholder="Dr. Asha Example"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="qualification" placeholder="MBBS, MD"/>
+                            <field name="registration_no"/>
+                            <field name="department_id"/>
+                            <field name="room"/>
+                            <field name="user_id"/>
+                            <field name="company_id" invisible="1"/><field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group>
+                            <field name="code" placeholder="A"/>
+                            <field name="slot_minutes"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="fee"/>
+                            <field name="followup_fee"/>
+                            <label for="followup_days"/>
+                            <div><field name="followup_days" class="oe_inline"/> days after a completed visit</div>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Working Hours" name="hours">
+                            <p class="text-muted">Times are in <field name="tz_info" class="oe_inline" nolabel="1"/>. Without working hours, any time can be booked but no free times are suggested.</p>
+                            <field name="schedule_ids">
+                                <list editable="bottom"><field name="weekday"/><field name="hour_from" widget="float_time"/><field name="hour_to" widget="float_time"/></list>
+                            </field>
+                        </page>
+                        <page string="Days Off" name="leave">
+                            <p class="text-muted">Nobody can book in these periods. Bookings that already exist stay; move them by hand.</p>
+                            <field name="leave_ids">
+                                <list editable="bottom" decoration-warning="booked_count"><field name="date_from"/><field name="date_to"/><field name="name"/><field name="booked_count"/></list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_doctor_list" model="ir.ui.view">
+        <field name="name">clinic.doctor.list</field>
+        <field name="model">clinic.doctor</field>
+        <field name="arch" type="xml">
+            <list><field name="name"/><field name="department_id"/><field name="room"/><field name="code"/><field name="currency_id" column_invisible="1"/><field name="fee"/><field name="user_id" optional="show"/><field name="company_id" groups="base.group_multi_company" optional="show"/></list>
+        </field>
+    </record>
+    <record id="view_doctor_search" model="ir.ui.view">
+        <field name="name">clinic.doctor.search</field>
+        <field name="model">clinic.doctor</field>
+        <field name="arch" type="xml">
+            <search><field name="name"/><field name="department_id"/><filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group><filter name="by_department" string="Department" context="{'group_by': 'department_id'}"/></group></search>
+        </field>
+    </record>
+    <record id="action_doctor" model="ir.actions.act_window">
+        <field name="name">Doctors</field>
+        <field name="res_model">clinic.doctor</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add your first doctor</p>
+            <p>Enter the fee and the working hours. Then patients can be booked.</p>
+        </field>
+    </record>
+    <record id="view_diagnosis_list" model="ir.ui.view">
+        <field name="name">clinic.diagnosis.list</field>
+        <field name="model">clinic.diagnosis</field>
+        <field name="arch" type="xml">
+            <list editable="top"><field name="code"/><field name="name"/><field name="active" widget="boolean_toggle"/></list>
+        </field>
+    </record>
+    <record id="view_diagnosis_search" model="ir.ui.view">
+        <field name="name">clinic.diagnosis.search</field>
+        <field name="model">clinic.diagnosis</field>
+        <field name="arch" type="xml">
+            <search><field name="name" filter_domain="['|', ('name', 'ilike', self), ('code', 'ilike', self)]"/><filter name="archived" string="Archived" domain="[('active', '=', False)]"/></search>
+        </field>
+    </record>
+    <record id="action_diagnosis" model="ir.actions.act_window">
+        <field name="name">Diagnosis List</field>
+        <field name="res_model">clinic.diagnosis</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Your own diagnosis list</p>
+            <p>The app ships no list, because ICD and SNOMED CT have their own licences. Add the diagnoses you use, or import a CSV or Excel file with the columns Code and Name. Doctors can always type a diagnosis without a list.</p>
+        </field>
+    </record>
+    <record id="view_ward_form" model="ir.ui.view">
+        <field name="name">clinic.ward.form</field>
+        <field name="model">clinic.ward</field>
+        <field name="arch" type="xml">
+            <form><sheet>
+                <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/><field name="active" invisible="1"/>
+                <div class="oe_title"><label for="name"/><h1><field name="name" placeholder="General Ward"/></h1></div>
+                <group><field name="company_id" groups="base.group_multi_company"/></group>
+                <field name="bed_ids"><list editable="bottom"><field name="sequence" widget="handle"/><field name="name"/><field name="currency_id" column_invisible="1"/><field name="rate"/><field name="out_of_use" widget="boolean_toggle"/><field name="state" widget="badge" decoration-success="state == 'free'" decoration-danger="state == 'taken'"/></list></field>
+            </sheet></form>
+        </field>
+    </record>
+    <record id="view_ward_list" model="ir.ui.view">
+        <field name="name">clinic.ward.list</field>
+        <field name="model">clinic.ward</field>
+        <field name="arch" type="xml">
+            <list><field name="sequence" widget="handle"/><field name="name"/><field name="bed_count"/><field name="company_id" groups="base.group_multi_company"/></list>
+        </field>
+    </record>
+    <record id="action_ward" model="ir.actions.act_window">
+        <field name="name">Wards and Beds</field>
+        <field name="res_model">clinic.ward</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add a ward and its beds</p>
+            <p>Each bed has a rate per day, which is charged at discharge.</p>
+        </field>
+    </record>
+</odoo>

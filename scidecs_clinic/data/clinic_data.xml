@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="seq_patient" model="ir.sequence">
+        <field name="name">Clinic: patient number</field><field name="code">clinic.patient</field>
+        <field name="prefix">P</field><field name="padding">6</field><field name="company_id" eval="False"/>
+    </record>
+    <record id="seq_appointment" model="ir.sequence">
+        <field name="name">Clinic: appointment</field><field name="code">clinic.appointment</field>
+        <field name="prefix">APT/%(year)s/</field><field name="padding">5</field><field name="company_id" eval="False"/>
+    </record>
+    <record id="seq_visit" model="ir.sequence">
+        <field name="name">Clinic: visit</field><field name="code">clinic.visit</field>
+        <field name="prefix">VIS/%(year)s/</field><field name="padding">5</field><field name="company_id" eval="False"/>
+    </record>
+    <record id="seq_prescription" model="ir.sequence">
+        <field name="name">Clinic: prescription</field><field name="code">clinic.prescription</field>
+        <field name="prefix">RX/%(year)s/</field><field name="padding">5</field><field name="company_id" eval="False"/>
+    </record>
+    <record id="seq_dispense" model="ir.sequence">
+        <field name="name">Clinic: dispensing</field><field name="code">clinic.dispense</field>
+        <field name="prefix">DSP/%(year)s/</field><field name="padding">5</field><field name="company_id" eval="False"/>
+    </record>
+    <record id="seq_lab_order" model="ir.sequence">
+        <field name="name">Clinic: lab order</field><field name="code">clinic.lab.order</field>
+        <field name="prefix">LAB/%(year)s/</field><field name="padding">5</field><field name="company_id" eval="False"/>
+    </record>
+    <record id="seq_admission" model="ir.sequence">
+        <field name="name">Clinic: admission</field><field name="code">clinic.admission</field>
+        <field name="prefix">ADM/%(year)s/</field><field name="padding">5</field><field name="company_id" eval="False"/>
+    </record>
+
+    <!-- Services used on charges. Set their tax and income account once; prices come from doctors, tests and beds. -->
+    <record id="product_consultation" model="product.product">
+        <field name="name">Consultation</field><field name="type">service</field><field name="list_price">0</field>
+        <field name="purchase_ok" eval="False"/><field name="default_code">CLINIC-CONSULT</field>
+    </record>
+    <record id="product_lab_test" model="product.product">
+        <field name="name">Laboratory Test</field><field name="type">service</field><field name="list_price">0</field>
+        <field name="purchase_ok" eval="False"/><field name="default_code">CLINIC-LAB</field>
+    </record>
+    <record id="product_bed_day" model="product.product">
+        <field name="name">Bed, per Day</field><field name="type">service</field><field name="list_price">0</field>
+        <field name="purchase_ok" eval="False"/><field name="default_code">CLINIC-BED</field>
+    </record>
+    <record id="product_other" model="product.product">
+        <field name="name">Other Clinic Service</field><field name="type">service</field><field name="list_price">0</field>
+        <field name="purchase_ok" eval="False"/><field name="default_code">CLINIC-OTHER</field>
+    </record>
+</odoo>
