@@ -53,7 +53,7 @@ def storable_values(env):
     """Values of a stocked product; up to Odoo 17 it was a product type of its own."""
     if has_field(env, "product.template", "is_storable"):
         return {"type": "consu", "is_storable": True}
-    return {"type": "product"}
+    return {"detailed_type": "product"}
 
 
 def is_stocked(product):

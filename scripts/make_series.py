@@ -38,8 +38,9 @@ if series == "17":  # list views were called tree, and env._ and <chatter/> did 
         t = re.sub(r'(<t t-name="kanban-box">)(.*?)(</t>\s*</templates>)', r'\1<div class="oe_kanban_global_click">\2</div>\3', t, flags=re.S)
         t = re.sub(r'\s*<field name="is_storable"[^>]*/>', "", t)
         if "demo" in f.parts:
-            t = t.replace('<field name="type">consu</field>', '<field name="type">product</field>')
-        t = t.replace("'default_type': 'consu', 'default_is_storable': True", "'default_type': 'product'")
+            t = t.replace('<field name="type">consu</field>', '<field name="detailed_type">product</field>')
+        t = t.replace("'default_type': 'consu', 'default_is_storable': True", "'default_detailed_type': 'product'")
+        t = t.replace("//field[@name='type']", "//field[@name='detailed_type']")
         t = re.sub(r'(<record id="[^"]*" model="ir\.cron">)', r'\1\n            <field name="numbercall">-1</field>', t)
         if t != o:
             f.write_text(t)
