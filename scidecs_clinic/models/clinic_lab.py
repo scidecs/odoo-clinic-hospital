@@ -89,7 +89,8 @@ class ClinicLabRange(models.Model):
         self.ensure_one()
         who = dict(self._fields["sex"]._description_selection(self.env))[self.sex] if self.sex != "any" else ""
         age = ("%g+" % self.age_from if not self.age_to else "%g-%g" % (self.age_from, self.age_to)) if self.age_from or self.age_to else ""
-        return " ".join(filter(None, [who, age and _("age %s", age), self.label]))
+        whom = " ".join(filter(None, [who, age and _("age %s", age)]))
+        return ": ".join(filter(None, [whom, self.label]))
 
     @api.constrains("bound", "low", "high", "age_from", "age_to")
     def _check_range(self):
@@ -132,8 +133,8 @@ class ClinicLabOrder(models.Model):
                                    groups="scidecs_clinic.group_clinic_nurse")
     urgent = fields.Boolean()
     test_ids = fields.Many2many("clinic.lab.test", string="Tests", domain="[('company_id', 'in', (company_id, False))]")
-    question = fields.Char(string="Information for the Lab")
-    state = fields.Selection([
+    question = fields.Char(string="Note to the Lab")
+    state = fields.Selection(string="Status", selection=[
         ("draft", "Draft"), ("ordered", "Ordered"), ("sampled", "Sample Taken"), ("approved", "Approved"),
         ("replaced", "Replaced"), ("cancelled", "Cancelled"),
     ], default="draft", required=True, readonly=True, copy=False, index=True, tracking=True)

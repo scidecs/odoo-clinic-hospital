@@ -34,7 +34,7 @@ class ClinicCharge(models.Model):
     move_id = fields.Many2one("account.move", string="Invoice", readonly=True, copy=False, ondelete="restrict", index=True)
     cancelled = fields.Boolean(readonly=True, copy=False)
     cancel_reason = fields.Char(copy=False)
-    state = fields.Selection([("to_invoice", "To Invoice"), ("invoiced", "Invoiced"), ("cancelled", "Cancelled")],
+    state = fields.Selection(string="Status", selection=[("to_invoice", "To Invoice"), ("invoiced", "Invoiced"), ("cancelled", "Cancelled")],
                              compute="_compute_state", store=True, index=True)
     payment_state = fields.Selection(related="move_id.payment_state", string="Payment")
 

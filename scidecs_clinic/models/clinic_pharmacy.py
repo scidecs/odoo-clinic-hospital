@@ -44,7 +44,7 @@ class ClinicPrescription(models.Model):
     admission_id = fields.Many2one("clinic.admission", string="Admission", ondelete="restrict", index=True, check_company=True,
                                    groups="scidecs_clinic.group_clinic_nurse")
     date = fields.Date(required=True, default=fields.Date.context_today)
-    state = fields.Selection([("draft", "Draft"), ("signed", "Signed"), ("cancelled", "Cancelled")], default="draft",
+    state = fields.Selection(string="Status", selection=[("draft", "Draft"), ("signed", "Signed"), ("cancelled", "Cancelled")], default="draft",
                              required=True, readonly=True, copy=False, index=True)
     signed_by_id = fields.Many2one("res.users", string="Signed By", readonly=True, copy=False)
     signed_on = fields.Datetime(readonly=True, copy=False)
@@ -134,7 +134,7 @@ class ClinicPrescriptionLine(models.Model):
                                  help="Leave empty for a medicine that your pharmacy doesn't stock.")
     name = fields.Char(string="Medicine", compute="_compute_name", store=True, precompute=True, readonly=False,
                        required=True)
-    generic = fields.Char(related="product_id.clinic_generic", string="Generic Name")
+    generic = fields.Char(related="product_id.clinic_generic", string="Generic")
     dose = fields.Char(help="As the patient should read it, for example 1 tablet.")
     frequency = fields.Char(string="When", help="For example 1-0-1 after food.")
     route = fields.Selection(ROUTES, default="oral")
@@ -142,7 +142,7 @@ class ClinicPrescriptionLine(models.Model):
     quantity = fields.Float(string="Quantity", digits=QTY_DIGITS, help="Total quantity to hand out, in the unit of the product.")
     instructions = fields.Char()
     dispense_line_ids = fields.One2many("clinic.dispense.line", "rx_line_id", groups="scidecs_clinic.group_clinic_pharmacist")
-    dispensed = fields.Float(compute="_compute_dispensed", store=True, compute_sudo=True, digits=QTY_DIGITS)
+    dispensed = fields.Float(string="Handed Out", compute="_compute_dispensed", store=True, compute_sudo=True, digits=QTY_DIGITS)
 
     @api.depends("product_id")
     def _compute_name(self):
@@ -179,7 +179,7 @@ class ClinicDispense(models.Model):
                                       domain="[('patient_id', '=', patient_id), ('state', '=', 'signed')]",
                                       help="Empty for a sale without a prescription.")
     company_id = fields.Many2one("res.company", string="Company", required=True, index=True, default=lambda self: self.env.company)
-    state = fields.Selection([("draft", "To Hand Out"), ("done", "Handed Out"), ("returned", "Taken Back"), ("cancelled", "Cancelled")],
+    state = fields.Selection(string="Status", selection=[("draft", "To Hand Out"), ("done", "Handed Out"), ("returned", "Taken Back"), ("cancelled", "Cancelled")],
                              default="draft", required=True, readonly=True, copy=False, index=True)
     done_on = fields.Datetime(string="Handed Out On", readonly=True, copy=False)
     done_by_id = fields.Many2one("res.users", string="Handed Out By", readonly=True, copy=False)

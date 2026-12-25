@@ -192,7 +192,7 @@ class ClinicDoctorLeave(models.Model):
     date_from = fields.Datetime(string="From", required=True)
     date_to = fields.Datetime(string="To", required=True)
     name = fields.Char(string="Reason")
-    booked_count = fields.Integer(string="Bookings to Move", compute="_compute_booked_count")
+    booked_count = fields.Integer(string="Bookings to Move", compute="_compute_booked_count", compute_sudo=True)
 
     @api.depends("doctor_id", "date_from", "date_to")
     def _compute_booked_count(self):
