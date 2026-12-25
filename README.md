@@ -40,7 +40,7 @@ To try it with made-up patients, install it on a test database with demo data.
 | Reception | Patient contact details, appointments, queue, bed board. No medical fields |
 | Nurse | The above plus visits, vital signs, notes, prescriptions, lab results, admissions |
 | Doctor | Everything a nurse sees; writes, signs and discharges |
-| Pharmacy | Signed prescriptions, allergies, hand-outs and stock of medicines |
+| Pharmacy | Prescriptions (only signed ones can be handed out), allergies, hand-outs and stock of medicines |
 | Laboratory | Lab orders, samples, results and approval, allergies |
 | Billing | Charges and patient invoices. No medical fields |
 | Clinic Administrator | Doctors, wards, lists and the access log. No medical records |

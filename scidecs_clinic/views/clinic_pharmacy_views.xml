@@ -94,7 +94,7 @@
                     <div class="oe_title"><h1><field name="patient_id" readonly="id" options="{'no_create': True}"/></h1></div>
                     <group><group><field name="prescription_id" readonly="id" options="{'no_create': True}"/><field name="name" invisible="not name"/></group>
                         <group><field name="done_on" invisible="not done_on"/><field name="done_by_id" invisible="not done_by_id"/><field name="picking_id" invisible="not picking_id"/><field name="return_picking_id" invisible="not return_picking_id"/></group></group>
-                    <field name="line_ids" readonly="state != 'draft'"><list editable="bottom"><field name="tracking" column_invisible="1"/><field name="rx_line_id" column_invisible="1"/><field name="currency_id" column_invisible="1"/><field name="product_id" readonly="rx_line_id" force_save="1" options="{'no_create': True}"/><field name="how_to_use" optional="show"/><field name="lot_id" options="{'no_create': True}" readonly="tracking == 'none'" required="tracking != 'none'"/><field name="expiration_date" widget="date"/><field name="quantity"/><field name="uom_id" groups="uom.group_uom"/><field name="price_unit"/><field name="amount"/></list></field>
+                    <field name="line_ids" readonly="state != 'draft'"><list editable="bottom"><field name="tracking" column_invisible="1"/><field name="rx_line_id" column_invisible="1"/><field name="currency_id" column_invisible="1"/><field name="product_id" readonly="rx_line_id" force_save="1" options="{'no_create': True}"/><field name="how_to_use" optional="show"/><field name="lot_id" options="{'no_create': True}" readonly="tracking == 'none'" required="tracking != 'none'"/><field name="expiration_date" options="{'show_time': False}"/><field name="quantity"/><field name="uom_id" groups="uom.group_uom"/><field name="price_unit"/><field name="amount"/></list></field>
                     <group class="oe_subtotal_footer"><field name="amount"/></group>
                 </sheet>
             </form>
@@ -154,7 +154,7 @@
         <field name="name">stock.lot.list</field>
         <field name="model">stock.lot</field>
         <field name="arch" type="xml">
-            <list create="0" decoration-danger="product_expiry_alert" decoration-warning="not product_expiry_alert and expiration_date and expiration_date &lt; (context_today() + relativedelta(days=90)).strftime('%Y-%m-%d')" default_order="expiration_date"><field name="product_id"/><field name="name" string="Batch"/><field name="expiration_date" widget="date"/><field name="product_qty" string="In Stock"/><field name="product_expiry_alert" column_invisible="1"/></list>
+            <list create="0" decoration-danger="product_expiry_alert" decoration-warning="not product_expiry_alert and expiration_date and expiration_date &lt; (context_today() + relativedelta(days=90)).strftime('%Y-%m-%d')" default_order="expiration_date"><field name="product_id"/><field name="name" string="Batch"/><field name="expiration_date" options="{'show_time': False}"/><field name="product_qty" string="In Stock"/><field name="product_expiry_alert" column_invisible="1"/></list>
         </field>
     </record>
     <record id="view_batch_search" model="ir.ui.view">
