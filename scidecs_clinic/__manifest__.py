@@ -6,8 +6,13 @@
 Clinic & Hospital Manager
 =========================
 Patients, appointments, visits, pharmacy, lab and billing. Free, for Odoo 17, 18, 19 and 20, Community and Enterprise.
+
+What this app sends: nothing, until an administrator allows it. It then sends Scidecs, once a day and after an update,
+an install ID, the Odoo address, company names and country, Odoo and app versions, user counts, record counts for this app and an alert contact if you entered one.
+Never patients, medical records, appointments, prescriptions, results, doctors or amounts. Scidecs may look up public information about your company to understand who uses its apps.
+Privacy policy: www.scidecs.com/privacy
 """,
-    "version": "19.0.1.0.1",
+    "version": "19.0.1.0.2",
     "category": "Services",
     "author": "Scidecs",
     "maintainer": "Scidecs",
