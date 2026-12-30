@@ -33,9 +33,11 @@
                     <field name="usage_reporting" widget="radio" options="{'horizontal': true}"/>
                 </group>
                 <p class="text-muted small">
-                    When on, the app reports once a day to Scidecs: an install ID, the Odoo address, the Odoo company
+                    Nothing is sent while this is off. When on, the app reports once a day to Scidecs: an install ID, the Odoo address, the Odoo company
                     names and country, Odoo and app versions, user counts, record counts for this app, and the contact above if
                     entered. Never patients, medical records, appointments, prescriptions, results, doctors or amounts.
+                    Scidecs may look up public information about your company to understand who uses its apps.
+                    <a href="https://www.scidecs.com/privacy" target="_blank" rel="noopener">Privacy policy</a>
                 </p>
                 <div class="alert alert-info mb-0" role="status">
                     <b>Need help?</b> Scidecs builds this app and helps with set-up and roll-outs:
@@ -58,7 +60,7 @@
         <field name="target">new</field>
     </record>
 
-    <!-- Asked once after an install or upgrade from Apps; Skip closes it for good. -->
+    <!-- Asked once after an install or upgrade from Apps. No answer means no. -->
     <record id="view_scidecs_welcome_form" model="ir.ui.view">
         <field name="name">clinic.usage.settings.welcome</field>
         <field name="model">clinic.usage.settings</field>
@@ -68,9 +70,12 @@
                 <sheet>
                     <h2>Clinic &amp; Hospital Manager is ready</h2>
                     <p>
-                        Want to hear about important fixes, and get free help with your first set-up?
-                        Leave an email or a phone number, or skip this.
+                        May the app check for updates and important fixes? To do that it sends Scidecs a short report once a
+                        day: an install ID, your Odoo address, company names and country, Odoo and app versions, user counts
+                        and record counts for this app. Never patients, medical records, appointments, prescriptions, results, doctors or amounts.
+                        Scidecs may look up public information about your company to understand who uses its apps.
                     </p>
+                    <p>Optional: leave a contact for update alerts and set-up help.</p>
                     <group>
                         <group>
                             <field name="contact_name" placeholder="Your name"/>
@@ -79,13 +84,12 @@
                         </group>
                     </group>
                     <div class="d-flex gap-2 mb-3">
-                        <button name="action_welcome_save" string="Send me alerts" type="object" class="btn-primary"/>
-                        <button name="action_welcome_skip" string="Skip" type="object" class="btn-secondary"/>
+                        <button name="action_welcome_allow" string="Allow" type="object" class="btn-secondary"/>
+                        <button name="action_welcome_refuse" string="No thanks" type="object" class="btn-secondary"/>
                     </div>
                     <p class="text-muted small mb-0">
-                        Your details go to Scidecs, who make this app, and are used only for update alerts and set-up help.
-                        Change or remove them at any time in Clinic &gt; Updates &amp; Alerts, where you can also see
-                        what the app reports and turn it off.
+                        You can change this at any time in Clinic &gt; Updates &amp; Alerts.
+                        <a href="https://www.scidecs.com/privacy" target="_blank" rel="noopener">Privacy policy</a>
                     </p>
                 </sheet>
             </form>
@@ -101,7 +105,7 @@
     </record>
 
     <record id="action_scidecs_welcome_open" model="ir.actions.server">
-        <field name="name">Clinic &amp; Hospital Manager: ask for an alert contact</field>
+        <field name="name">Clinic &amp; Hospital Manager: may it report?</field>
         <field name="model_id" ref="model_clinic_usage_settings"/>
         <field name="state">code</field>
         <field name="code">action = env["clinic.usage"]._welcome_action()</field>
@@ -109,8 +113,8 @@
 
     <data noupdate="1">
         <!-- A high sequence: another app's own set-up screen always goes first. -->
-        <record id="todo_scidecs_welcome" model="ir.actions.todo">
-            <field name="name">Clinic &amp; Hospital Manager: alert contact</field>
+        <record id="todo_scidecs_consent" model="ir.actions.todo">
+            <field name="name">Clinic &amp; Hospital Manager: update alerts</field>
             <field name="action_id" ref="action_scidecs_welcome_open"/>
             <field name="sequence">100</field>
         </record>
