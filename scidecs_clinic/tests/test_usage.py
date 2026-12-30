@@ -6,7 +6,7 @@ from odoo import fields
 from odoo.exceptions import UserError
 from odoo.tests import TransactionCase, tagged
 
-from ..models.scidecs_usage import APP, ASKED, MODULE, classify_url, set_config_param, version_tuple
+from ..models.scidecs_usage import APP, MODULE, classify_url, version_tuple
 
 
 @tagged("post_install", "-at_install")
@@ -15,6 +15,7 @@ class TestScidecsUsage(TransactionCase):
     def setUp(self):
         super().setUp()
         self.usage = self.env["clinic.usage"].with_context(scidecs_usage_test=True)
+        self.usage._set("usage_consent", "yes")
 
     def test_classify_url(self):
         self.assertEqual(classify_url("http://localhost:8069"), "localhost")
@@ -77,11 +78,11 @@ class TestScidecsUsage(TransactionCase):
         self.assertFalse(newer.exists())
 
     def test_update_todo_respects_off_switch(self):
-        self.usage._set("usage_reporting", "off")
+        self.usage._set("usage_consent", "no")
         self.assertFalse(self._answer("9.9.9"))
 
     def test_off_switch(self):
-        self.usage._set("usage_reporting", "off")
+        self.usage._set("usage_consent", "no")
         with patch.object(type(self.usage), "_post") as post:
             self.assertIsNone(self.usage._report(force="heartbeat"))
         post.assert_not_called()
@@ -91,42 +92,68 @@ class TestScidecsUsage(TransactionCase):
         Settings = self.env["clinic.usage.settings"]
         with self.assertRaises(UserError):
             Settings.create({"contact_email": "not-an-email"}).action_save()
-        Settings.create({"contact_name": "R", "contact_email": "R@Example.in",
+        Settings.create({"usage_reporting": "on", "contact_name": "R", "contact_email": "R@Example.in",
                          "contact_phone": "+91 98765 43210"}).action_save()
         self.assertEqual(self.usage._contact()["email"], "r@example.in")
         self.assertEqual(self.usage._due_event(), "install")
         self.assertTrue(self.env.ref(MODULE + ".cron_scidecs_usage"))
         self.assertTrue(self.env.ref(MODULE + ".menu_scidecs_usage_settings"))
 
-    def test_contact_prompt_asked_once(self):
-        todo = self.env.ref(MODULE + ".todo_scidecs_welcome")
+    def _unanswered(self):
+        for key in ("usage_consent", "usage_reporting", "usage_asked", "contact_name", "contact_email", "contact_phone"):
+            self.usage._set(key, "")
+
+    def _sent(self):
+        with patch.object(type(self.usage), "_post", return_value={"ok": True}) as post:
+            self.usage._cron_report()
+        return [call[0][0] for call in post.call_args_list]
+
+    def test_nothing_is_sent_before_a_yes(self):
+        self._unanswered()
+        self.assertFalse(self._sent(), "A fresh install stays silent")
+        self.usage._set("usage_reporting", "on")
+        self.assertFalse(self._sent(), "The old switch was on by default, so it is no answer")
+        self.assertEqual(self.env["clinic.usage.settings"].create({}).usage_reporting, "off", "Nothing is ticked in advance")
+        self.usage._set("usage_consent", "yes")
+        self.assertEqual(len(self._sent()), 1)
+
+    def test_question_asked_once(self):
+        todo = self.env.ref(MODULE + ".todo_scidecs_consent")
         self.assertEqual(todo.sequence, 100, "Other apps' set-up screens go first")
         self.assertEqual(todo.action_id.type, "ir.actions.server")
-        usage = self.usage.with_user(self.env.ref("base.user_admin"))
-        set_config_param(self.env, ASKED, "")
-        for key in ("contact_name", "contact_email", "contact_phone"):
-            self.usage._set(key, "")
-        action = self.env["ir.actions.server"].browse(todo.action_id.id).with_user(self.env.ref("base.user_admin")).run()
+        admin = self.env.ref("base.user_admin")
+        self._unanswered()
+        action = self.env["ir.actions.server"].browse(todo.action_id.id).with_user(admin).run()
         self.assertIn(MODULE + ".action_scidecs_welcome", action["url"])
         self.assertEqual(self.env.ref(MODULE + ".action_scidecs_welcome").res_model, "clinic.usage.settings")
-        self.assertNotIn("welcome", usage._welcome_action().get("url", ""), "Asked only once")
+        self.assertNotIn("welcome", self.usage.with_user(admin)._welcome_action().get("url", ""), "Asked only once")
+        self.assertFalse(self._sent(), "Leaving the page is a no")
 
-    def test_contact_prompt_not_shown(self):
+    def test_question_not_shown(self):
         usage = self.usage.with_user(self.env.ref("base.user_admin"))
-        set_config_param(self.env, ASKED, "")
-        self.usage._set("contact_phone", "+91 98765 43210")
-        self.assertNotIn("welcome", usage._welcome_action().get("url", ""), "Contact known")
-        self.usage._set("contact_phone", "")
-        self.usage._set("usage_reporting", "off")
-        self.assertNotIn("welcome", usage._welcome_action().get("url", ""), "Reporting off")
+        for key, value in (("usage_consent", "yes"), ("usage_consent", "no"), ("usage_reporting", "off")):
+            self._unanswered()
+            self.usage._set(key, value)
+            self.assertNotIn("welcome", usage._welcome_action().get("url", ""), "Already answered")
 
-    def test_contact_prompt_buttons(self):
+    def test_question_buttons(self):
         Settings = self.env["clinic.usage.settings"].with_user(self.env.ref("base.user_admin"))
-        for key in ("contact_name", "contact_email", "contact_phone"):
-            self.usage._set(key, "")
+        self._unanswered()
+        self.assertTrue(Settings.create({"contact_email": "asha@example.in"}).action_welcome_refuse()["type"])
+        self.assertFalse(self.usage._contact()["email"], "A no keeps nothing")
+        self.assertFalse(self._sent())
         with self.assertRaises(UserError):
-            Settings.create({"contact_name": "Asha"}).action_welcome_save()
-        Settings.create({"contact_email": "asha@example.in"}).action_welcome_skip()
-        self.assertFalse(self.usage._contact()["email"], "Skip saves nothing")
-        self.assertTrue(Settings.create({"contact_email": "asha@example.in"}).action_welcome_save()["type"])
-        self.assertEqual(self.usage._contact()["email"], "asha@example.in")
+            Settings.create({"contact_email": "asha@"}).action_welcome_allow()
+        self.assertFalse(self._sent(), "A wrong address is no yes")
+        self.assertTrue(Settings.create({}).action_welcome_allow()["type"], "A contact is not needed")
+        self.assertFalse(self._sent()[0]["contact"]["email"])
+        Settings.create({"contact_email": "asha@example.in"}).action_welcome_allow()
+        self.assertEqual(self._sent()[0]["contact"]["email"], "asha@example.in")
+        Settings.create({"usage_reporting": "off"}).action_save()
+        self.assertFalse(self._sent(), "Switched off again")
+
+    def test_question_says_what_is_sent(self):
+        for view in ("view_scidecs_welcome_form", "view_scidecs_usage_settings_form"):
+            arch = self.env.ref("%s.%s" % (MODULE, view)).arch
+            for words in ("install ID", "company names", "user counts", "Never ", "www.scidecs.com/privacy"):
+                self.assertIn(words, " ".join(arch.split()), view)
