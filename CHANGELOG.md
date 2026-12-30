@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.2 (December 2026)
+
+- The app asks before it sends anything to Scidecs. After installing or upgrading from Apps, an administrator is asked once: *Allow* or *No thanks*. Without a yes no report is sent and no update alerts are shown.
+- This also applies to databases that already use the app: the report stops with this update until an administrator allows it.
+- What is sent, what never is, and the privacy policy are now named in the app, on its store page and in its description.
+- New app icon. Your data and screens stay the same.
+
 ## 1.0.1 (December 2026)
 
 - The *Today* board shows all four steps next to each other on a laptop screen
